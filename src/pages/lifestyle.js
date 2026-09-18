@@ -1,5 +1,6 @@
 import * as React from "react"
 import { useState } from "react"
+import { graphql } from "gatsby"
 import Layout from "../components/layout"
 import "../styles/homepage.css"
 import "../styles/all.css"
@@ -7,7 +8,11 @@ import "../styles/lifestyle.css"
 
 import useMediaQuery from '@mui/material/useMediaQuery'
 
-// ─── Data ────────────────────────────────────────────────────────────────────
+// ─── Static config ─────────────────────────────────────────────────────────
+// Filter pills. If you'd rather drive these from a Drupal taxonomy
+// (e.g. a "Carry Category" vocabulary) instead of hardcoding them, query
+// `allTaxonomyTermCarryCategory` the same way `submissions` is queried below
+// and map `.name` into this array.
 const CATEGORIES = [
   "Design & Creative",
   "Engineering & Tech",
@@ -16,132 +21,16 @@ const CATEGORIES = [
   "Minimalists vs Over-packers",
 ]
 
-// placeholder data for the grid popup **change to real data when available**
-const SUBMISSIONS = [
-  {
-    id: 1,
-    name: "Michelle",
-    major: "Computational Media",
-    year: "Junior",
-    items: "Laptop, Buzzcard, Keys, iPad, Pens/Pencils",
-    cantLeaveWithout: "My iPad for digital sketching and note-taking.",
-    unexpected: "A hand-knitted stress ball.",
-    why: "I'm constantly moving between the library and the design studio.",
-  },
-  {
-    id: 2,
-    name: "Michelle",
-    major: "Computational Media",
-    year: "Junior",
-    items: "Laptop, Buzzcard, Keys, iPad, Pens/Pencils",
-    cantLeaveWithout: "My iPad for digital sketching and note-taking.",
-    unexpected: "A hand-knitted stress ball.",
-    why: "I'm constantly moving between the library and the design studio.",
-  },
-  {
-    id: 3,
-    name: "Michelle",
-    major: "Computational Media",
-    year: "Junior",
-    items: "Laptop, Buzzcard, Keys, iPad, Pens/Pencils",
-    cantLeaveWithout: "My iPad for digital sketching and note-taking.",
-    unexpected: "A hand-knitted stress ball.",
-    why: "I'm constantly moving between the library and the design studio.",
-  },
-  {
-    id: 4,
-    name: "Michelle",
-    major: "Computational Media",
-    year: "Junior",
-    items: "Laptop, Buzzcard, Keys, iPad, Pens/Pencils",
-    cantLeaveWithout: "My iPad for digital sketching and note-taking.",
-    unexpected: "A hand-knitted stress ball.",
-    why: "I'm constantly moving between the library and the design studio.",
-  },
-  {
-    id: 5,
-    name: "Michelle",
-    major: "Computational Media",
-    year: "Junior",
-    items: "Laptop, Buzzcard, Keys, iPad, Pens/Pencils",
-    cantLeaveWithout: "My iPad for digital sketching and note-taking.",
-    unexpected: "A hand-knitted stress ball.",
-    why: "I'm constantly moving between the library and the design studio.",
-  },
-  {
-    id: 6,
-    name: "Michelle",
-    major: "Computational Media",
-    year: "Junior",
-    items: "Laptop, Buzzcard, Keys, iPad, Pens/Pencils",
-    cantLeaveWithout: "My iPad for digital sketching and note-taking.",
-    unexpected: "A hand-knitted stress ball.",
-    why: "I'm constantly moving between the library and the design studio.",
-  },
-  {
-    id: 7,
-    name: "Michelle",
-    major: "Computational Media",
-    year: "Junior",
-    items: "Laptop, Buzzcard, Keys, iPad, Pens/Pencils",
-    cantLeaveWithout: "My iPad for digital sketching and note-taking.",
-    unexpected: "A hand-knitted stress ball.",
-    why: "I'm constantly moving between the library and the design studio.",
-  },
-  {
-    id: 8,
-    name: "Michelle",
-    major: "Computational Media",
-    year: "Junior",
-    items: "Laptop, Buzzcard, Keys, iPad, Pens/Pencils",
-    cantLeaveWithout: "My iPad for digital sketching and note-taking.",
-    unexpected: "A hand-knitted stress ball.",
-    why: "I'm constantly moving between the library and the design studio.",
-  },
-  {
-    id: 9,
-    name: "Michelle",
-    major: "Computational Media",
-    year: "Junior",
-    items: "Laptop, Buzzcard, Keys, iPad, Pens/Pencils",
-    cantLeaveWithout: "My iPad for digital sketching and note-taking.",
-    unexpected: "A hand-knitted stress ball.",
-    why: "I'm constantly moving between the library and the design studio.",
-  },
-  {
-    id: 10,
-    name: "Michelle",
-    major: "Computational Media",
-    year: "Junior",
-    items: "Laptop, Buzzcard, Keys, iPad, Pens/Pencils",
-    cantLeaveWithout: "My iPad for digital sketching and note-taking.",
-    unexpected: "A hand-knitted stress ball.",
-    why: "I'm constantly moving between the library and the design studio.",
-  },
-  {
-    id: 11,
-    name: "Michelle",
-    major: "Computational Media",
-    year: "Junior",
-    items: "Laptop, Buzzcard, Keys, iPad, Pens/Pencils",
-    cantLeaveWithout: "My iPad for digital sketching and note-taking.",
-    unexpected: "A hand-knitted stress ball.",
-    why: "I'm constantly moving between the library and the design studio.",
-  },
-  {
-    id: 12,
-    name: "Michelle",
-    major: "Computational Media",
-    year: "Junior",
-    items: "Laptop, Buzzcard, Keys, iPad, Pens/Pencils",
-    cantLeaveWithout: "My iPad for digital sketching and note-taking.",
-    unexpected: "A hand-knitted stress ball.",
-    why: "I'm constantly moving between the library and the design studio.",
-  },
-  // Add more entries here
-]
+// Used only as a dev-time fallback so the grid still renders something
+// sensible if this page is previewed without a GraphQL data prop (e.g. in
+// Storybook, or before any Drupal content exists yet). Once real
+// submissions exist in Drupal, `data.submissions.nodes` takes over and this
+// is never used.
+const PLACEHOLDER_SUBMISSIONS = []
 
-// placeholder data for the accordion **change to real data when available**
+// Placeholder data for the accordion **change to real data when available**
+// (kept static for now — see note above AccordionItem if you want to wire
+// this up to Drupal the same way the grid is wired up below)
 const ACCORDIONS = [
   {
     q: "Most common items across campus",
@@ -174,6 +63,52 @@ const ACCORDIONS = [
     ]
   },
 ]
+
+// ─── Drupal → component data mapping ───────────────────────────────────────
+// This is the piece a backend/Drupal dev will touch most. It takes one raw
+// GraphQL node (shaped by whatever content type + field machine names you
+// set up in Drupal) and normalizes it into the flat shape the rest of this
+// component already expects (name, major, year, items, etc).
+//
+// Swap the `node.field_field_...` paths below to match your real Drupal
+// field machine names — these are just sensible guesses following the same
+// `field_field_x` convention used in the Olympics timeline page.
+
+// Pulls one or more images off a submission node's relationships, mirroring
+// the `getEventImage` helper in the Olympics timeline page. Handles Drupal
+// returning either a single media reference or an array of them.
+const getSubmissionImages = (relationships) => {
+  const rawImages = relationships?.field_field_submission_images
+
+  if (!rawImages) {
+    return []
+  }
+
+  const images = Array.isArray(rawImages) ? rawImages : [rawImages]
+
+  return images
+    .map((img) => ({
+      src: img?.relationships?.field_media_hg_image?.url || "",
+      alt: img?.field_media_hg_image?.alt || img?.name || "",
+    }))
+    .filter((img) => img.src)
+}
+
+const mapSubmissionNode = (node) => ({
+  id: node?.id,
+  name: node?.field_field_name?.value || node?.title || "",
+  major: node?.field_field_major?.value || "",
+  year: node?.field_field_year?.value || "",
+  items: node?.field_field_items?.value || "",
+  cantLeaveWithout: node?.field_field_cant_leave_without?.value || "",
+  unexpected: node?.field_field_unexpected_item?.value || "",
+  why: node?.field_field_why_carry?.value || "",
+  // Taxonomy reference so submissions can be filtered by the CATEGORIES
+  // pills above. Point this at whatever field references your category
+  // vocabulary; `.name` assumes a standard taxonomy term reference.
+  category: node?.relationships?.field_field_category?.name || null,
+  images: getSubmissionImages(node?.relationships),
+})
 
 // ─── Accordion Item ───────────────────────────────────────────────────────────
 function AccordionItem({ item, isLast }) {
@@ -210,12 +145,22 @@ function AccordionItem({ item, isLast }) {
 // ─── Modal Popup ─────────────────────────────────────────────────────────────
 function ItemModal({ item, onClose }) {
   if (!item) return null;
+  const heroImage = item.images?.[0];
+
   return (
     <div className="ec-modal-overlay" onClick={onClose}>
       <div className="ec-modal-content" onClick={(e) => e.stopPropagation()}>
         <button className="ec-modal-close" onClick={onClose}>&times;</button>
         <div className="ec-modal-grid">
-          <div className="ec-modal-image-box"></div>
+          <div className="ec-modal-image-box">
+            {heroImage?.src ? (
+              <img
+                src={heroImage.src}
+                alt={heroImage.alt || item.name}
+                className="ec-modal-image"
+              />
+            ) : null}
+          </div>
           <div className="ec-modal-info">
             <p><strong>Name:</strong> {item.name}</p>
             <p><strong>Major:</strong> {item.major}</p>
@@ -246,7 +191,11 @@ function ItemModal({ item, onClose }) {
 }
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
-function EverydayCarryPage() {
+// `data` is injected by Gatsby from the page query at the bottom of this
+// file. Once the Drupal content type + fields exist, `data.submissions.nodes`
+// will contain the real entries and the grid/modal will populate itself —
+// no changes needed above this point.
+function EverydayCarryPage({ data }) {
   const [activeFilter, setActiveFilter] = useState("Design & Creative")
   const [dragOver, setDragOver] = useState(false)
   const [fileName, setFileName] = useState(null)
@@ -258,7 +207,22 @@ function EverydayCarryPage() {
     if (e.dataTransfer.files[0]) setFileName(e.dataTransfer.files[0].name)
   }
 
-  const displayItems = [...SUBMISSIONS, ...Array(11).fill({})].slice(0, 12);
+  const rawNodes = data?.submissions?.nodes || []
+  const submissions = rawNodes.length
+    ? rawNodes.map(mapSubmissionNode)
+    : PLACEHOLDER_SUBMISSIONS
+
+  // Only filter once submissions actually carry a category from Drupal —
+  // otherwise (e.g. no content yet, or category field not wired up) show
+  // everything rather than an empty grid.
+  const hasCategoryData = submissions.some((s) => s.category)
+  const filteredSubmissions = hasCategoryData
+    ? submissions.filter((s) => s.category === activeFilter)
+    : submissions
+
+  // Pad out to a full 12-cell grid with empty placeholder cells so the
+  // layout stays intact while content is still being added in Drupal.
+  const displayItems = [...filteredSubmissions, ...Array(12).fill(null)].slice(0, 12);
 
   return (
     <Layout>
@@ -296,9 +260,24 @@ function EverydayCarryPage() {
       <div className="ec-grid-wrapper">
         <div className="ec-grid-section">
           <div className="ec-grid">
-            {displayItems.map((item, i) => (
-              <div key={i} className="ec-grid-cell" onClick={() => item.name && setSelectedItem(item)}></div>
-            ))}
+            {displayItems.map((item, i) => {
+              const thumb = item?.images?.[0];
+              return (
+                <div
+                  key={item?.id || i}
+                  className="ec-grid-cell"
+                  onClick={() => item?.name && setSelectedItem(item)}
+                >
+                  {thumb?.src ? (
+                    <img
+                      src={thumb.src}
+                      alt={thumb.alt || item.name}
+                      className="ec-grid-cell-image"
+                    />
+                  ) : null}
+                </div>
+              )
+            })}
           </div>
         </div>
       </div>
@@ -345,3 +324,79 @@ function EverydayCarryPage() {
 }
 
 export default EverydayCarryPage
+
+export const Head = () => (
+  <>
+    <title>Everyday Carry | Empathy Bytes</title>
+  </>
+)
+
+// ─── GraphQL page query ─────────────────────────────────────────────────────
+// This follows the exact pattern used in the Olympics timeline page:
+// `allNode<ContentType>` with `relationships.<image_field>` resolving down
+// to `field_media_hg_image.url` for the actual image src.
+//
+// TO WIRE THIS UP IN DRUPAL, a backend dev needs to:
+//   1. Create a content type (e.g. "Everyday Carry Submission") and update
+//      `allNodeEverydayCarrySubmission` below to match its machine name.
+//   2. Add fields for name, major, year, items, why-carry, can't-leave-
+//      without, and unexpected-item, and update the field_field_* names
+//      below to match.
+//   3. Add an image/media reference field (multi-value is fine) and update
+//      `field_field_submission_images` to match its machine name — the
+//      nested `field_media_hg_image { url }` shape assumes it points at the
+//      same media image type used on the Olympics events.
+//   4. Optionally add a taxonomy reference field for category (to power the
+//      CATEGORIES filter pills) and update `field_field_category` to match.
+//
+// Until that content type exists, this query will simply return an empty
+// `nodes` array and the page will render its placeholder grid.
+export const query = graphql`
+  query EverydayCarrySubmissionsQuery {
+    submissions: allNodeEverydayCarrySubmission(
+      sort: { fields: created, order: DESC }
+    ) {
+      nodes {
+        id
+        title
+        field_field_name {
+          value
+        }
+        field_field_major {
+          value
+        }
+        field_field_year {
+          value
+        }
+        field_field_items {
+          value
+        }
+        field_field_why_carry {
+          value
+        }
+        field_field_cant_leave_without {
+          value
+        }
+        field_field_unexpected_item {
+          value
+        }
+        relationships {
+          field_field_category {
+            name
+          }
+          field_field_submission_images {
+            name
+            field_media_hg_image {
+              alt
+            }
+            relationships {
+              field_media_hg_image {
+                url
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`

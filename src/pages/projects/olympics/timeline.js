@@ -6,8 +6,10 @@ import {
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
 import Layout from "../../../components/layout";
-import bannerImg from "../../../images/olympic_village_photo_gallery/olympicSymbol.jpg";
 import zIndex from "@mui/material/styles/zIndex";
+
+const bannerGradient =
+  "linear-gradient(to top, #00538fa9 0%, rgba(0, 0, 0, 0.30) 40%, rgba(0,0,0,0.25) 75%, #00548f1a 100%)";
 
 const pageStyles = {
   wrapper: {
@@ -15,8 +17,6 @@ const pageStyles = {
   },
   banner: {
     position: "relative",
-    backgroundImage: `linear-gradient(
-      to top, #00538fa9 0%, rgba(0, 0, 0, 0.30) 40%, rgba(0,0,0,0.25) 75%, #00548f1a 100%), url(${bannerImg})`,
     backgroundSize: "cover",
     backgroundPosition: "center 60%",
     backgroundRepeat: "no-repeat",
@@ -164,6 +164,22 @@ const getEventImage = (relationships) => {
 
 function OlympicsTimelinePage({ data }) {
   const timelineEvents = data?.timelineEvents?.nodes || [];
+  const bannerImagePath = data?.galleryImages?.nodes
+    ?.map((node) => node.relationships?.field_olympic_gallery_image?.uri?.url)
+    .find((url) => {
+      const filename = url
+        ?.split("/")
+        .pop()
+        ?.split("?")[0]
+        .replace(/\.[^.]+$/, "")
+        .replace(/[-_\s]/g, "")
+        .toLowerCase();
+
+      return filename === "olympicsymbol";
+    });
+  const bannerImageUrl = bannerImagePath
+    ? `https://empathybytes.library.gatech.edu${bannerImagePath}`
+    : null;
 
   return (
     <Layout>
@@ -172,10 +188,43 @@ function OlympicsTimelinePage({ data }) {
         .timeline-event-body * {
           color: #000 !important;
         }
+
+        /* Desktop: the date sits next to the card on the blue background */
+        .olympic-timeline .vertical-timeline-element-content .timeline-event-date {
+          color: #fff;
+          font-size: 1.375rem;
+          font-weight: 700;
+          opacity: 1;
+        }
+
+        /* Mobile: the date moves inside the card, so show it at the top in navy */
+        @media only screen and (max-width: 1169px) {
+          .olympic-timeline .vertical-timeline-element-content {
+            display: flex;
+            flex-direction: column;
+          }
+
+          .olympic-timeline .vertical-timeline-element-content a {
+            align-self: flex-start;
+          }
+
+          .olympic-timeline .vertical-timeline-element-content .timeline-event-date {
+            order: -1;
+            float: none;
+            padding: 0 0 0.75rem;
+            color: #003057;
+            font-size: 1.125rem;
+          }
+        }
       `}</style>
 
       <section style={pageStyles.wrapper}>
-        <div style={pageStyles.banner}>
+        <div
+          style={{
+            ...pageStyles.banner,
+            backgroundImage: `${bannerGradient}${bannerImageUrl ? `, url(${bannerImageUrl})` : ""}`,
+          }}
+        >
           <div style={pageStyles.backLinkWrap}>
             <Link to="/projects/olympics" style={pageStyles.backLink}>
               &lt; Back to Olympics Hub
@@ -199,7 +248,7 @@ function OlympicsTimelinePage({ data }) {
           </div>
         </div>
 
-        <VerticalTimeline>
+        <VerticalTimeline className="olympic-timeline">
           {timelineEvents.map((eventNode, index) => {
             const eventTitle = eventNode?.field_field_event_title?.value || "Untitled Event";
             // const eventSubtitle = eventNode?.field_field_event_subtitle || "";
@@ -213,6 +262,7 @@ function OlympicsTimelinePage({ data }) {
               <VerticalTimelineElement
                 key={eventNode?.id || `${eventTitle}-${index}`}
                 date={eventDate}
+                dateClassName="timeline-event-date"
                 contentStyle={{ background: "#fff", color: "#000" }}
                 contentArrowStyle={{ borderRight: "7px solid #fff" }}
                 iconStyle={{ background: "#003057", color: "#fff" }}
@@ -336,6 +386,17 @@ export const query = graphql`
               field_media_hg_image {
                 url
               }
+            }
+          }
+        }
+      }
+    }
+    galleryImages: allNodeOlympicsGalleryImage {
+      nodes {
+        relationships {
+          field_olympic_gallery_image {
+            uri {
+              url
             }
           }
         }

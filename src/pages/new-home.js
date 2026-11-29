@@ -47,6 +47,10 @@ const homeContent = {
   hero: {
     image: splash1,
     alt: "EmpathyBytes homepage banner",
+    titleIntro: "Welcome to",
+    title: "Empathy Bytes!",
+    subtitle:
+      "We're a Georgia Tech VIP working to create and document lived student experiences.",
   },
 
   about: {

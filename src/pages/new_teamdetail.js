@@ -10,6 +10,7 @@ import youtubeIcon from "../images/socialmedia-icons/youtube_icon.png";
 import "../styles/new_navstyles.css";
 import "../styles/all.css";
 import "../styles/new_teamdetail.css";
+import PageHeader from "../components/pageHeader";
 
 const DRUPAL_URL = "https://empathybytes.library.gatech.edu";
 
@@ -32,9 +33,9 @@ function NewTeamDetail() {
     return (
         <>
             <NewNavbar />
+            <PageHeader title={team.title} />
 
             <div className="newteamdetail-page">
-                <h1 className="newteamdetail-title">{team.title}</h1>
 
                 <section className="section" aria-labelledby="about-title">
                     <h2 id="about-title">About us</h2>

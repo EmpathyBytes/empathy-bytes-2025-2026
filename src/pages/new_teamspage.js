@@ -7,6 +7,7 @@ import githubIcon from "../images/socialmedia-icons/github_icon.png";
 import instagramIcon from "../images/socialmedia-icons/instagram_icon.png";
 import linkedinIcon from "../images/socialmedia-icons/linkedin_icon.png";
 import youtubeIcon from "../images/socialmedia-icons/youtube_icon.png";
+import PageHeader from "../components/pageHeader";
 
 function NewTeamsPage({ data }) {
     const webName = data?.webTeam.name || "Web";
@@ -24,11 +25,12 @@ function NewTeamsPage({ data }) {
     return (
         <>
             <NewNavbar />
+            <PageHeader
+              title="Teams"
+              subtitle="Learn how our teams use their skills and technologies to bring our projects to life."
+            />
+
             <div className="teams-container">
-                <section className="teams-header">
-                    <h1>Teams</h1>
-                    <p>Learn how our teams use their skills and technologies to bring our projects to life.</p>
-                </section>
 
                 <section className="teams-list">
                     {teams.map((team) => {

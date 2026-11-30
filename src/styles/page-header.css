@@ -1,0 +1,77 @@
+/* Fonts from the Figma typography spec: Gelasio (headings) and Outfit (body).
+   If the site already loads these elsewhere, delete this line. */
+@import url("https://fonts.googleapis.com/css2?family=Gelasio:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap");
+
+:root {
+  /* Heading 1 from the Figma typography spec */
+  --page-title-font: "Gelasio", serif;
+  --page-title-size: 48px;
+  --page-title-weight: 500;        
+  --page-title-color: #1B1B1B;   
+  --page-subtitle-color: #4f4f4f;  
+  --page-title-line-height: 1.2;   /* Figma shows "-", so placeholder */
+  --page-header-padding: 10rem 7% 4rem; /* top | left/right | bottom */
+
+  /* Hexagon fade: tune to match Figma */
+  --hex-opacity: 1;
+  --hex-fade-start: 0%;
+  --hex-fade-end: 100%;
+}
+
+.page-header {
+  position: relative;
+  padding: var(--page-header-padding);
+  text-align: left;
+  overflow-x: clip; /* stops sideways scrolling but lets the bg extend down */
+}
+
+/* SVG is used unchanged; the mask creates the fade-out */
+.page-header .page-header__bg {
+  position: absolute;
+  inset: 0 0 -120px 0; /* extends 120px below the header, so the fade carries over the image */
+  pointer-events: none; /* so it never blocks clicks */
+  z-index: 0;
+  background-image: url("../images/BG_Hexes.svg"), url("../images/BG_Hexes.svg");
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  opacity: var(--hex-opacity);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 var(--hex-fade-start),
+    transparent var(--hex-fade-end)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 var(--hex-fade-start),
+    transparent var(--hex-fade-end)
+  );
+}
+
+.page-header .page-header__title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--page-title-font);
+  font-size: var(--page-title-size);
+  font-weight: var(--page-title-weight);
+  line-height: var(--page-title-line-height);
+  color: var(--page-title-color);
+}
+
+.page-header .page-header__subtitle {
+  position: relative;
+  z-index: 2;
+  margin: 1rem 0 0;
+  max-width: 40rem;
+  font-family: "Outfit", sans-serif;
+  font-size: 18px; /* Body Large */
+  color: var(--page-subtitle-color);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-title-size: 32px; /* TODO: confirm mobile size in Figma */
+    --hex-fade-end: 80%;     /* TODO: tune for small screens */
+  }
+}

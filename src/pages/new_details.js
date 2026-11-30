@@ -2,7 +2,7 @@ import React from "react";
 import "../styles/new_details.css";
 import { graphql } from "gatsby";
 import Layout from "../components/layout";
-
+import PageHeader from "../components/pageHeader";
 
 const DRUPAL_BASE_URL = "https://empathybytes.library.gatech.edu";
 
@@ -24,14 +24,11 @@ export default function ProjectDetailsPage({ data, pageContext }) {
 
   return (
     <Layout>
+      <PageHeader title={project?.title || "Project Detail"} />
+
       <main className="project-details-container">
-
-        {/*title, image, and description if project loaded, otherwise default */}
+        {/*image and description if project loaded, otherwise default */}
         <section className="project-content">
-          <h1 className="project-title">
-            {project?.title || "Project Detail"}
-          </h1>
-
           <div className="project-image-placeholder">
             {imageUrl ? (
               <img

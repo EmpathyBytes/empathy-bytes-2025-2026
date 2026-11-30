@@ -11,6 +11,7 @@ import githubIcon from "../images/socialmedia-icons/github_icon.png";
 import instagramIcon from "../images/socialmedia-icons/instagram_icon.png";
 import linkedinIcon from "../images/socialmedia-icons/linkedin_icon.png";
 import youtubeIcon from "../images/socialmedia-icons/youtube_icon.png";
+import PageHeader from "../components/pageHeader";
 
 const DRUPAL_BASE_URL = "https://empathybytes.library.gatech.edu";
 
@@ -70,15 +71,12 @@ function NewProjectsPage({ data }) {
   return (
     <>
       <NewNavbar />
+      <PageHeader
+        title="Projects"
+        subtitle="Explore the interview collections and projects created by Empathy Bytes students."
+      />
 
       <main className="new-projects-page">
-        <div className="new-projects-header">
-          <h1 className="new-projects-title">Projects</h1>
-          <p className="new-projects-description">
-            Explore the interview collections and projects created by Empathy Bytes students.
-          </p>
-        </div>
-
         <section className="new-projects-filter" aria-labelledby="new-projects-sort-heading">
           <h2 id="new-projects-sort-heading" className="new-projects-sort-heading">Sort by</h2>
           <FilterChips

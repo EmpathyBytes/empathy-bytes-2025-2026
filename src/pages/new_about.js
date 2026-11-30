@@ -52,10 +52,10 @@ function NewAboutPage({ data }) {
 
   // Social icon external link placeholders
   const socialLinks = [
-    { name: "Instagram", url: "https://instagram.com", icon: instagramIcon },
-    { name: "LinkedIn", url: "https://linkedin.com", icon: linkedinIcon },
-    { name: "GitHub", url: "https://github.com", icon: githubIcon },
-    { name: "YouTube", url: "https://youtube.com", icon: youtubeIcon },
+    { name: "Instagram", url: "https://www.instagram.com/empathy_bytes/", icon: instagramIcon },
+    { name: "LinkedIn", url: "https://www.linkedin.com/company/empathybytes/posts/?feedView=all", icon: linkedinIcon },
+    { name: "GitHub", url: "https://github.com/EmpathyBytes", icon: githubIcon },
+    { name: "YouTube", url: "https://www.youtube.com/@georgiatechempathybytesvip", icon: youtubeIcon },
   ];
 
   return (

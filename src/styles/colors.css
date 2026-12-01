@@ -30,6 +30,17 @@
     --secondary-color: #789beb;
     --text-color: #ffffff;
     --color-darkbrown:  #333;
+
+        /* new website redesign brand colors */
+    --color-brand-primary: #DEBD88;
+    --color-brand-secondary: #BBE6F2;
+    --color-brand-accentblue: #466E8B;
+    --color-brand-accentpurple: #8C468B;
+
+    /* new website redesign neutral colors */
+    --color-brand-black: #1B1B1B;
+    --color-brand-white: #F6EEDF;
+    --color-brand-gray: #4F4F4F;
     }
     
     

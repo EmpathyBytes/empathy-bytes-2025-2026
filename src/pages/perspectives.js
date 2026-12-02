@@ -1,112 +1,259 @@
+
 import * as React from "react"
-import { useState } from "react"
+import { useEffect, useState, useMemo } from "react"
+import { graphql, Link } from "gatsby"
 import Layout from "../components/layout"
 
 import "../styles/perspectives.css"
 import "../styles/all.css"
 
-// Temporary local Perspective images.
-// These will eventually be replaced with images pulled from Drupal.
-import img3897 from "../images/perspectives/DSC_3897.jpg"
-import img3899 from "../images/perspectives/DSC_3899.jpg"
-import img3900 from "../images/perspectives/DSC_3900.jpg"
-import img3904 from "../images/perspectives/DSC_3904.jpg"
-import img3909 from "../images/perspectives/DSC_3909.jpg"
-import img3912 from "../images/perspectives/DSC_3912.jpg"
-import img3920 from "../images/perspectives/DSC_3920.jpg"
-import img3924 from "../images/perspectives/DSC_3924.jpg"
-import img3930 from "../images/perspectives/DSC_3930.jpg"
-import img3936 from "../images/perspectives/DSC_3936.jpg"
-import img3938 from "../images/perspectives/DSC_3938.jpg"
-import img3940 from "../images/perspectives/DSC_3940.jpg"
-import img3944 from "../images/perspectives/DSC_3944.jpg"
-import img3949 from "../images/perspectives/DSC_3949.jpg"
-import img3960 from "../images/perspectives/DSC_3960.jpg"
-import img3963 from "../images/perspectives/DSC_3963.jpg"
-import img3971 from "../images/perspectives/DSC_3971.jpg"
-import img3992 from "../images/perspectives/DSC_3992.jpg"
-import img3998 from "../images/perspectives/DSC_3998.jpg"
-import img4005 from "../images/perspectives/DSC_4005.jpg"
-import img4013 from "../images/perspectives/DSC_4013.jpg"
-import img4016 from "../images/perspectives/DSC_4016.jpg"
-import img4023 from "../images/perspectives/DSC_4023.jpg"
-import img4036 from "../images/perspectives/DSC_4036.jpg"
+const DRUPAL_URL = "https://empathybytes.library.gatech.edu"
 
-const perspectiveImages = [
-  img3897,
-  img3899,
-  img3900,
-  img3904,
-  img3909,
-  img3912,
-  img3920,
-  img3924,
-  img3930,
-  img3936,
-  img3938,
-  img3940,
-  img3944,
-  img3949,
-  img3960,
-  img3963,
-  img3971,
-  img3992,
-  img3998,
-  img4005,
-  img4013,
-  img4016,
-  img4023,
-  img4036,
-]
-
-function PerspectivesPage() {
+function PerspectivesPage({ data }) {
   const [selectedImage, setSelectedImage] = useState(null)
+  const [columnCount, setColumnCount] = useState(4)
+  const [imageRatios, setImageRatios] = useState({})
+
+  // Convert Drupal data into gallery images.
+  const perspectiveImages = useMemo(() => {
+    return (data?.allNodePerspective?.nodes || [])
+      .map((node) => {
+        const file =
+          node.relationships?.field_photo?.relationships
+            ?.field_media_hg_image
+
+        const relativeUrl = file?.uri?.url
+
+        if (!relativeUrl) return null
+
+        return {
+          id: node.id,
+          src: new URL(relativeUrl, DRUPAL_URL).href,
+          title: node.title,
+          caption: node.field_field_perspective_caption || "",
+          location: node.field_location || "",
+          story: node.body?.processed || "",
+          alt:
+            node.relationships?.field_photo
+              ?.field_media_hg_image?.alt || node.title,
+        }
+      })
+      .filter(Boolean)
+  }, [data])
+
+  // Adjust column count based on screen width.
+  useEffect(() => {
+    const updateColumns = () => {
+      const width = window.innerWidth
+
+      if (width <= 500) {
+        setColumnCount(1)
+      } else if (width <= 800) {
+        setColumnCount(2)
+      } else if (width <= 1100) {
+        setColumnCount(3)
+      } else {
+        setColumnCount(4)
+      }
+    }
+
+    updateColumns()
+
+    window.addEventListener("resize", updateColumns)
+
+    return () => {
+      window.removeEventListener("resize", updateColumns)
+    }
+  }, [])
+
+  // Read the original dimensions of each photo.
+  useEffect(() => {
+    let cancelled = false
+
+    Promise.all(
+      perspectiveImages.map(
+        (image) =>
+          new Promise((resolve) => {
+            const img = new window.Image()
+
+            img.onload = () => {
+              resolve([
+                image.id,
+                img.naturalHeight / img.naturalWidth,
+              ])
+            }
+
+            img.onerror = () => {
+              resolve([image.id, 1])
+            }
+
+            img.src = image.src
+          })
+      )
+    ).then((results) => {
+      if (!cancelled) {
+        setImageRatios(Object.fromEntries(results))
+      }
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [perspectiveImages])
+
+  // Place each photo into the shortest available column.
+  const columns = useMemo(() => {
+    const result = Array.from(
+      { length: columnCount },
+      () => []
+    )
+
+    const heights = Array(columnCount).fill(0)
+
+    const sortedImages = [...perspectiveImages].sort(
+      (a, b) =>
+        (imageRatios[b.id] || 1) -
+        (imageRatios[a.id] || 1)
+    )
+
+    sortedImages.forEach((image) => {
+      const shortestColumn = heights.indexOf(
+        Math.min(...heights)
+      )
+
+      result[shortestColumn].push(image)
+
+      heights[shortestColumn] +=
+        imageRatios[image.id] || 1
+    })
+
+    return result
+  }, [perspectiveImages, columnCount, imageRatios])
+
+  // Close the enlarged image with Escape.
+  useEffect(() => {
+    if (!selectedImage) return
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedImage(null)
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [selectedImage])
 
   return (
     <Layout>
       <main className="perspectives-page">
 
-        <h1 className="perspectives-title">
-          Perspectives of Georgia Tech
-        </h1>
-
-        <div className="perspectives-gallery">
-          {perspectiveImages.map((image, index) => (
-            <button
-              className="perspective-image-button"
-              key={index}
-              onClick={() => setSelectedImage(image)}
-              aria-label={`Enlarge Perspective ${index + 1}`}
+        {/* Pinterest-style masonry gallery */}
+        <div
+          className="perspectives-gallery"
+          aria-label="Perspectives of Georgia Tech photo gallery"
+        >
+          {columns.map((column, columnIndex) => (
+            <div
+              className="perspectives-column"
+              key={columnIndex}
             >
-              <img
-                className="perspective-image"
-                src={image}
-                alt={`Perspective of Georgia Tech ${index + 1}`}
-              />
-            </button>
+              {column.map((image) => (
+                <button
+                  type="button"
+                  className="perspective-image-button"
+                  key={image.id}
+                  onClick={() => setSelectedImage(image)}
+                  aria-label={`Enlarge ${image.title}`}
+                >
+                  <img
+                    className="perspective-image"
+                    src={image.src}
+                    alt={image.alt}
+                    loading="lazy"
+                  />
+
+                  <span className="perspective-caption">
+                    <span className="perspective-caption-title">
+                      {image.title}
+                    </span>
+
+                    {image.caption && (
+                      <span className="perspective-caption-title">
+                        {image.caption}
+                      </span>
+                    )}
+
+                    {image.location && (
+                      <span className="perspective-caption-location">
+                        {image.location}
+                      </span>
+                    )}
+                  </span>
+                </button>
+              ))}
+            </div>
           ))}
         </div>
 
+        {/* Link to the Forum page */}
+        <section className="perspectives-bottom">
+          <Link
+            to="/forum/"
+            className="perspectives-bottom-button"
+          >
+            Add Your Story
+          </Link>
+        </section>
+
+        {/* Fullscreen photo viewer */}
         {selectedImage && (
           <div
             className="perspectives-modal"
             onClick={() => setSelectedImage(null)}
             role="presentation"
           >
-            <button
-              className="perspectives-close"
-              onClick={() => setSelectedImage(null)}
-              aria-label="Close enlarged image"
-            >
-              ×
-            </button>
-
-            <img
-              className="perspectives-modal-image"
-              src={selectedImage}
-              alt="Enlarged perspective of Georgia Tech"
+            <div
+              className="perspectives-modal-content"
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedImage.title}
               onClick={(event) => event.stopPropagation()}
-            />
+            >
+              <button
+                type="button"
+                className="perspectives-close"
+                onClick={() => setSelectedImage(null)}
+                aria-label="Close enlarged image"
+              >
+                ×
+              </button>
+
+              <img
+                className="perspectives-modal-image"
+                src={selectedImage.src}
+                alt={selectedImage.alt}
+              />
+
+              <p className="perspectives-modal-caption">
+                {selectedImage.title}
+                {selectedImage.caption &&
+                  ` — ${selectedImage.caption}`}
+                {selectedImage.location &&
+                  ` — ${selectedImage.location}`}
+              </p>
+
+              {selectedImage.story && (
+                <div className="perspectives-modal-story">
+                  {selectedImage.story
+                    .replace(/<[^>]*>/g, "")
+                    .trim()}
+                </div>
+              )}
+            </div>
           </div>
         )}
 
@@ -116,6 +263,37 @@ function PerspectivesPage() {
 }
 
 export default PerspectivesPage
+
+// Fetch published Perspective entries from Drupal.
+export const query = graphql`
+  query PerspectivesPageQuery {
+    allNodePerspective {
+      nodes {
+        id
+        title
+        body {
+          processed
+        }
+        field_field_perspective_caption
+        field_location
+        relationships {
+          field_photo {
+            field_media_hg_image {
+              alt
+            }
+            relationships {
+              field_media_hg_image {
+                uri {
+                  url
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`
 
 export const Head = () => (
   <title>Perspectives of Georgia Tech | Empathy Bytes</title>

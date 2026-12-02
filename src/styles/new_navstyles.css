@@ -1,4 +1,7 @@
 .site-header-tan {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     background-color: #D8BEA2;
     width: 100%;
     color: #000000;
@@ -6,7 +9,6 @@
     padding: 20px 60px;
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
-
 .nav-container {
     display: flex;
     justify-content: space-between;

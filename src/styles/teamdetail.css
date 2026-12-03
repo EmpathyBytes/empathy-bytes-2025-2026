@@ -73,3 +73,12 @@
 .newteamdetail-page .section.ourwork {
     border-radius: 0;
 }
+
+.newteamdetail-page .ourwork .shared-carousel-images {
+    gap: 2rem;
+}
+
+.newteamdetail-page .ourwork .shared-carousel-images img {
+    height: 30rem;
+    object-fit: cover;
+}

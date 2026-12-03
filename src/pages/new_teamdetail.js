@@ -25,7 +25,7 @@ function NewTeamDetail() {
         photo: null,
     };
 
-    const images = [1, 2, 3].map((n) => ({
+    const images = [1, 2, 3, 4].map((n) => ({
         image: placeholder,
         alt: `Project ${n}`,
     }));

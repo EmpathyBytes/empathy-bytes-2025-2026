@@ -31,7 +31,13 @@ export default function ProjectDetailsPage({ data, pageContext }) {
   return (
     <>
       <NewNavbar />
-      <PageHeader title={project?.title || "Project Detail"} />
+      <div className="team-header">
+        <Link to="/new_teamspage" className="back-link">
+          ← Back to Projects
+        </Link>
+
+        <PageHeader title={project?.title || "Project Detail"} />
+      </div>
 
       <main className="project-details-container">
         {/*image and description if project loaded, otherwise default */}

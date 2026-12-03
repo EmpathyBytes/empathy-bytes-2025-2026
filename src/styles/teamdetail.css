@@ -18,3 +18,58 @@
     justify-content: space-between;
     align-items: center;
 }
+
+.newteamdetail-page .ourwork {
+    background-color: #eeeeee;
+    padding: 2rem 8% 4rem;
+}
+
+.newteamdetail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 0 40px;
+}
+
+.newteamdetail-head h2 {
+    margin: 0;
+    color: #222;
+    font-family: "Roboto Slab", serif;
+}
+
+.ourwork-button {
+    padding: 0.5rem 1.25rem;
+    background-color: #1f4f82;   /* match the Figma button color */
+    color: #fff;
+    border-radius: 0.4rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.newteamdetail-page .ourwork .newteamdetail-head h2 {
+    color: #222;
+    font-family: "Roboto Slab", serif;
+    margin: 0;
+}
+
+.newteamdetail-page .ourwork .newteamdetail-head a.ourwork-button,
+.newteamdetail-page .ourwork .newteamdetail-head a.ourwork-button:visited {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background-color: #1f4f82;
+    color: #fff;
+    border-radius: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.newteamdetail-page .ourwork .newteamdetail-head a.ourwork-button:hover {
+    background-color: #163a60;
+    color: #fff;
+}
+
+.newteamdetail-page .section.ourwork {
+    border-radius: 0;
+}

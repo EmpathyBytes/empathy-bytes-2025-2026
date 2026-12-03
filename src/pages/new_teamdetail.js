@@ -33,7 +33,14 @@ function NewTeamDetail() {
     return (
         <>
             <NewNavbar />
-            <PageHeader title={team.title} />
+
+            <div className="team-header">
+                <Link to="/new_teamspage" className="back-link">
+                    ← Back to Teams
+                </Link>
+
+                <PageHeader title={team.title} />
+            </div>
 
             <div className="newteamdetail-page">
 

@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "gatsby";
 import NewNavbar from "../components/new_navbar";
-import Slideshow from "../components/Slideshow";
+import ImageCarousel from "../components/ImageCarousel";
 import placeholder from "../images/subteam-icons/webteam-icons/image-placeholder.jpeg";
 import githubIcon from "../images/socialmedia-icons/github_icon.png";
 import instagramIcon from "../images/socialmedia-icons/instagram_icon.png";
@@ -25,9 +25,9 @@ function NewTeamDetail() {
         photo: null,
     };
 
-    const slides = [1, 2, 3].map((n) => ({
+    const images = [1, 2, 3, 4].map((n) => ({
         image: placeholder,
-        description: `Project ${n}`,
+        alt: `Project ${n}`,
     }));
 
     return (
@@ -57,9 +57,9 @@ function NewTeamDetail() {
                 <section className="section ourwork" aria-labelledby="work-title">
                     <div className="newteamdetail-head">
                         <h2 id="work-title">Check out some of our work!</h2>
-                        <a href="/projects">Our Projects</a>
+                        <a href="/projects" className="ourwork-button">Our Projects</a>
                     </div>
-                    <Slideshow slides={slides} title="Projects" />
+                    <ImageCarousel images={images} />
                 </section>
             </div>
 

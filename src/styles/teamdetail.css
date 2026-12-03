@@ -19,29 +19,66 @@
     align-items: center;
 }
 
-.team-header {
-    position: relative;
-    padding: 0;
-    padding-top: 75px;
+.newteamdetail-page .ourwork {
+    background-color: #eeeeee;
+    padding: 2rem 8% 4rem;
 }
 
-.back-link {
-    position: absolute;
-    top: 200px;
-    left: 5rem;
-    z-index: 10;
+.newteamdetail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 0 40px;
+}
+
+.newteamdetail-head h2 {
     margin: 0;
-    color: #000000;
+    color: #222;
+    font-family: "Roboto Slab", serif;
+}
+
+.ourwork-button {
+    padding: 0.5rem 1.25rem;
+    background-color: #1f4f82;   /* match the Figma button color */
+    color: #fff;
+    border-radius: 0.4rem;
     text-decoration: none;
-    font-size: 1rem;
+    font-size: 0.9rem;
+}
+
+.newteamdetail-page .ourwork .newteamdetail-head h2 {
+    color: #222;
+    font-family: "Roboto Slab", serif;
+    margin: 0;
+}
+
+.newteamdetail-page .ourwork .newteamdetail-head a.ourwork-button,
+.newteamdetail-page .ourwork .newteamdetail-head a.ourwork-button:visited {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background-color: #1f4f82;
+    color: #fff;
+    border-radius: 0.4rem;
+    font-size: 0.9rem;
     font-weight: 500;
+    text-decoration: none;
 }
 
-.team-header .back-link,
-.team-header .back-link:visited {
-    color: #000;
+.newteamdetail-page .ourwork .newteamdetail-head a.ourwork-button:hover {
+    background-color: #163a60;
+    color: #fff;
 }
 
-.back-link:hover {
-    text-decoration: underline;
+.newteamdetail-page .section.ourwork {
+    border-radius: 0;
+}
+
+.newteamdetail-page .ourwork .shared-carousel-images {
+    gap: 2rem;
+}
+
+.newteamdetail-page .ourwork .shared-carousel-images img {
+    height: 30rem;
+    object-fit: cover;
 }

@@ -60,8 +60,8 @@ const homeContent = {
   about: {
     title: "About Us",
     description:
-      "Empathy Bytes is a student-run research project focused on creating immersive technology and media centered around empathy. We explore unique ways to tell stories and share experiences connected to Georgia Tech.",
-    link: "/about",
+      "We explore how multimedia and emerging technologies can enhance empathy and understanding as we create digital scholarship. Our work documents the stories of diverse communities in Georgia and beyond! We’re using technology to deepen empathy, expand access to resources, help us understand new perspectives, solve problems, and be better people in a world full of daily challenges.",
+    link: "/new_about",
     linkText: "Read More →",
   },
 

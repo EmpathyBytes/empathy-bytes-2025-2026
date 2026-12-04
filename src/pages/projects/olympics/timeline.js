@@ -5,8 +5,15 @@ import {
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
-import Layout from "../../../components/layout";
+import NewNavbar from "../../../components/new_navbar";
 import zIndex from "@mui/material/styles/zIndex";
+import "../../../styles/new_navstyles.css";
+import "../../../styles/all.css";
+import "../../../styles/new_footer.css";
+import githubIcon from "../../../images/socialmedia-icons/github_icon.png";
+import instagramIcon from "../../../images/socialmedia-icons/instagram_icon.png";
+import linkedinIcon from "../../../images/socialmedia-icons/linkedin_icon.png";
+import youtubeIcon from "../../../images/socialmedia-icons/youtube_icon.png";
 
 const bannerGradient =
   "linear-gradient(to top, #00538fa9 0%, rgba(0, 0, 0, 0.30) 40%, rgba(0,0,0,0.25) 75%, #00548f1a 100%)";
@@ -14,6 +21,8 @@ const bannerGradient =
 const pageStyles = {
   wrapper: {
     padding: "0 0 5rem",
+    margin: 0,
+    backgroundColor: "var(--color-brand-secondary)",
   },
   banner: {
     position: "relative",
@@ -21,20 +30,19 @@ const pageStyles = {
     backgroundPosition: "center 60%",
     backgroundRepeat: "no-repeat",
     overflow: "hidden",
+    paddingTop: "7rem",
     paddingBottom: "4rem",
   },
   backLinkWrap: {
     margin: "0 auto",
-    padding: "0.25rem",
-
+    padding: "0.25rem 1rem 0",
     display: "flex",
   },
   backLink: {
     color: "#ffffff",
-    background: "#003057",
+    background: "var(--color-brand-accentblue)",
     fontWeight: "bold",
     textDecoration: "underline",
-
     padding: "20px",
     margin: "10px",
     borderRadius: "12px",
@@ -49,14 +57,15 @@ const pageStyles = {
     justifyContent: "center",
   },
   intro: {
-    background: "#00548f",
+    background: "var(--color-brand-accentblue)",
     padding: "2rem 1.5rem 3rem",
     marginBottom: "3rem",
   },
   outro: {
-    background: "#00548f",
+    background: "var(--color-brand-accentblue)",
     padding: "2rem 1.5rem 3rem",
     marginTop: "3rem",
+    marginBottom: "-5rem",
   },
   introInner: {
     maxWidth: "900px",
@@ -182,7 +191,8 @@ function OlympicsTimelinePage({ data }) {
     : null;
 
   return (
-    <Layout>
+    <>
+      <NewNavbar />
       <style>{`
         .timeline-event-body,
         .timeline-event-body * {
@@ -341,7 +351,42 @@ function OlympicsTimelinePage({ data }) {
           </div>
         </div>
       </section>
-    </Layout>
+      <footer className="new-about-footer">
+              <div className="new-about-footer-content">
+                <div className="new-about-footer-brand">
+                  <h2>Empathy Bytes</h2>
+                  <p>A Georgia Tech VIP exploring technology, creativity, and community.</p>
+                </div>
+      
+                <div className="new-about-footer-links">
+                  <h3>Explore</h3>
+                  <ul>
+                    <li><Link to="/new_projects">Projects</Link></li>
+                    <li><Link to="/new_teamspage">Teams</Link></li>
+                    <li><Link to="/new_about">About</Link></li>
+                  </ul>
+                </div>
+      
+                <div className="new-about-footer-social">
+                  <h3>Follow Us!</h3>
+                  <div className="new-about-footer-icons">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                      <img src={instagramIcon} alt="Instagram" width="20" height="20" />
+                    </a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
+                      <img src={youtubeIcon} alt="YouTube" width="20" height="20" />
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                      <img src={linkedinIcon} alt="LinkedIn" width="20" height="20" />
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                      <img src={githubIcon} alt="GitHub" width="20" height="20" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </footer>
+    </>
   );
 }
 

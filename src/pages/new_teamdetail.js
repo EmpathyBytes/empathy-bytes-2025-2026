@@ -49,9 +49,12 @@ function NewTeamDetail() {
                     <p>{team.description}</p>
                 </section>
 
-                <section className="section" aria-labelledby="meet-title">
-                    <h2 id="meet-title">Meet the team</h2>
-                    <img className="teamdetail-photo" src={getImageUrl(team.photo)} alt="The team" />
+                <section className="team-photo-section" aria-label="Meet the team">
+                  <img
+                      className="teamdetail-photo"
+                      src={getImageUrl(team.photo)}
+                      alt="The team"
+                  />
                 </section>
 
                 <section className="section ourwork" aria-labelledby="work-title">

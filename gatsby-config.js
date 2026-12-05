@@ -30,6 +30,7 @@ module.exports = {
           "node--contact_page": "filter[status][value]=1",
           "node--olympics_gallery_image": "filter[status][value]=1",
           "node--olympics_timeline_event": "filter[status][value]=1", // Only published timeline events
+          "node--perspective": "filter[status][value]=1",
         },
 
         cache: true,
@@ -55,6 +56,10 @@ module.exports = {
             "include": "field_field_event_images",
             "fields[node--olympics_timeline_event]": "title,field_field_display_date,field_field_event_body,field_field_event_date,field_field_event_order,field_field_event_subtitle,field_field_event_title,field_field_event_url,path,relationships",
             "filter[status]": "1"
+          },
+          "node--perspective": {
+            include: "field_photo",
+            "filter[status]": "1",
           }
         }
       },

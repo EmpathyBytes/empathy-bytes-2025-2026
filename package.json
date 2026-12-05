@@ -16,7 +16,7 @@
     "clean": "gatsby clean"
   },
   "optionalDependencies": {
-    "@parcel/watcher-linux-x64-glibc": "2.2.0"
+    "@parcel/watcher-linux-x64-glibc": "2.6.0"
   },
   "dependencies": {
     "@emotion/react": "^11.10.6",
@@ -51,7 +51,7 @@
   },
   "devDependencies": {
     "autoprefixer": "^10.4.21",
-    "gh-pages": "^5.0.0",
+    "gh-pages": "^6.3.0",
     "postcss": "^8.5.28",
     "tailwindcss": "^4.1.13"
   }

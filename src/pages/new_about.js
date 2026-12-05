@@ -11,6 +11,7 @@ import githubIcon from "../images/socialmedia-icons/github_icon.png";
 import instagramIcon from "../images/socialmedia-icons/instagram_icon.png";
 import linkedinIcon from "../images/socialmedia-icons/linkedin_icon.png";
 import youtubeIcon from "../images/socialmedia-icons/youtube_icon.png";
+import PageHeader from "../components/pageHeader";
 
 import Grid from '@mui/material/Grid';
 
@@ -51,10 +52,10 @@ function NewAboutPage({ data }) {
 
   // Social icon external link placeholders
   const socialLinks = [
-    { name: "Instagram", url: "https://instagram.com", icon: instagramIcon },
-    { name: "LinkedIn", url: "https://linkedin.com", icon: linkedinIcon },
-    { name: "GitHub", url: "https://github.com", icon: githubIcon },
-    { name: "YouTube", url: "https://youtube.com", icon: youtubeIcon },
+    { name: "Instagram", url: "https://www.instagram.com/empathy_bytes/", icon: instagramIcon },
+    { name: "LinkedIn", url: "https://www.linkedin.com/company/empathybytes/posts/?feedView=all", icon: linkedinIcon },
+    { name: "GitHub", url: "https://github.com/EmpathyBytes", icon: githubIcon },
+    { name: "YouTube", url: "https://www.youtube.com/@georgiatechempathybytesvip", icon: youtubeIcon },
   ];
 
   return (
@@ -62,7 +63,7 @@ function NewAboutPage({ data }) {
       <NewNavbar />
 
       <div className="new-about-page-container">
-        <h1 className="new-about-title">About</h1>
+        <PageHeader title="About" />
 
         {/* Main Group Image */}
         <div className="about-main-image-container">

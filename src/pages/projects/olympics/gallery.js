@@ -6,6 +6,7 @@ import PhotoAlbum from "react-photo-album";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import galleryMetadata from "../../../data/olympic-gallery-metadata.json"
+import "../../../styles/colors.css";
 
 const OlympicGallery = ({ data }) => {
   const [index, setIndex] = useState(-1);
@@ -57,7 +58,7 @@ const getFilename = (url = "") =>
     <div
       style={{
         padding: "2vw",
-        backgroundColor: "#F6F8F9",
+        backgroundColor: "var(--color-brand-white)",
         minHeight: "100vh",
         textAlign: "center",
       }}
@@ -67,7 +68,7 @@ const getFilename = (url = "") =>
           fontFamily: "Roboto Slab, serif",
           fontWeight: "bold",
           fontSize: "2rem",
-          color: "#003057",
+          color: "var(--color-brand-accentblue)",
           marginBottom: "1rem",
         }}
       >
@@ -80,7 +81,7 @@ const getFilename = (url = "") =>
           fontSize: "1rem",
           margin: "0 auto 5vw auto",
           maxWidth: "800px",
-          color: "#000000",
+          color: "var(--color-brand-black)",
           textAlign: "center",
         }}
       >
@@ -102,7 +103,7 @@ const getFilename = (url = "") =>
                   height: "auto",
                   aspectRatio: "auto",
                   margin: 0,
-                  background: "#fff",
+                  background: "var(--color-brand-white)",
                   borderRadius: "8px",
                   overflow: "hidden",
                   boxShadow: "0 1px 4px rgba(0,0,0,0.15)",
@@ -123,7 +124,7 @@ const getFilename = (url = "") =>
                     padding: "0.5rem 0.75rem",
                     fontFamily: "Roboto Slab, serif",
                     fontSize: "0.9rem",
-                    color: "#003057",
+                    color: "var(--color-brand-accentblue)",
                     textAlign: "left"
                   }}
                 >

@@ -2,8 +2,10 @@
 import * as React from "react"
 import { useEffect, useState, useMemo } from "react"
 import { graphql, Link } from "gatsby"
-import Layout from "../components/layout"
+import NewNavbar from "../components/new_navbar"
+import NewFooter from "../components/new_footer"
 
+import "../styles/page-header.css"
 import "../styles/perspectives.css"
 import "../styles/all.css"
 
@@ -148,8 +150,10 @@ function PerspectivesPage({ data }) {
   }, [selectedImage])
 
   return (
-    <Layout>
+    <>
+      <NewNavbar />
       <main className="perspectives-page">
+        <h1 className="perspectives-title">Perspectives</h1>
 
         {/* Pinterest-style masonry gallery */}
         <div
@@ -258,7 +262,8 @@ function PerspectivesPage({ data }) {
         )}
 
       </main>
-    </Layout>
+      <NewFooter />
+    </>
   )
 }
 

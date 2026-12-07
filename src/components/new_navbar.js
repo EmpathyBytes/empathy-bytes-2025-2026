@@ -22,7 +22,7 @@ const Header = () => {
         <header className="site-header-tan">
             <div className="nav-container">
                 <div className="nav-logo">
-                    <Link to="/new-home/" className="noUnderline" aria-label="Empathy Bytes home">
+                    <Link to="/" className="noUnderline" aria-label="Empathy Bytes home">
                         {logoUrl ? (
                             <img className="nav-logo-img" src={logoUrl} alt="Empathy Bytes Logo" />
                         ) : (

@@ -73,6 +73,14 @@ exports.createResolvers = ({ createResolvers }) => {
 exports.createPages = async ({actions, graphql}) => {
     const { createPage, createRedirect } = actions;
 
+    // The redesigned home page now lives at "/" (src/pages/index.js)
+    createRedirect({
+      fromPath: "/new-home",
+      toPath: "/",
+      isPermanent: true,
+      redirectInBrowser: true,
+    });
+
     createRedirect({
       fromPath: "/olympic-timeline",
       toPath: "/projects/olympics/timeline",

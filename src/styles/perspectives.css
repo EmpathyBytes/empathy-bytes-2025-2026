@@ -7,10 +7,23 @@
   width: 100%;
   min-height: 100vh;
   height: auto;
-  padding: 0;
+  /* 96px clears the fixed new navbar (new_navstyles.css) */
+  padding: 96px 0 0;
   margin: 0;
   overflow: visible;
   box-sizing: border-box;
+}
+
+/* Page title, same font as the new page headers (page-header.css) */
+.perspectives-title {
+  margin: 0;
+  padding: 3rem 7% 2rem;
+  font-family: var(--page-title-font, "Gelasio", serif);
+  font-size: var(--page-title-size, 48px);
+  font-weight: var(--page-title-weight, 500);
+  line-height: var(--page-title-line-height, 1.2);
+  color: var(--page-title-color, #1b1b1b);
+  text-align: left;
 }
 
 /* ==========================================

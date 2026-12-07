@@ -1,6 +1,7 @@
 import * as React from "react";
 // import Navbar from "./navbar";
-import Footer from "./footer"
+// import Footer from "./footer";
+import NewFooter from "./newfooter";
 import Newnav from "./newnav";
 import "../styles/navstyles.css";
 
@@ -31,13 +32,13 @@ export default function Layout(props) {
   return (
     <div>
       {/* <Navbar transparent={!!props.transparent}/> */}
-      <Newnav/>
+      <Newnav />
       <div id="page-container">
-        <div id="content-wrap">
-            {props.children}
-        </div>
-      <Footer/>
-    </div>
+        <main id="content-wrap">
+          {props.children}
+        </main>
+        <NewFooter />
+      </div>
     </div>
   );
 }

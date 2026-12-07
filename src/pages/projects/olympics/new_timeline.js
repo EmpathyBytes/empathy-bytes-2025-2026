@@ -6,14 +6,10 @@ import {
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
 import NewNavbar from "../../../components/new_navbar";
+import NewFooter from "../../../components/new_footer";
 import zIndex from "@mui/material/styles/zIndex";
 import "../../../styles/new_navstyles.css";
 import "../../../styles/all.css";
-import "../../../styles/new_footer.css";
-import githubIcon from "../../../images/socialmedia-icons/github_icon.png";
-import instagramIcon from "../../../images/socialmedia-icons/instagram_icon.png";
-import linkedinIcon from "../../../images/socialmedia-icons/linkedin_icon.png";
-import youtubeIcon from "../../../images/socialmedia-icons/youtube_icon.png";
 
 const bannerGradient =
   "linear-gradient(to top, #00538fa9 0%, rgba(0, 0, 0, 0.30) 40%, rgba(0,0,0,0.25) 75%, #00548f1a 100%)";
@@ -351,41 +347,7 @@ function OlympicsTimelinePage({ data }) {
           </div>
         </div>
       </section>
-      <footer className="new-about-footer">
-              <div className="new-about-footer-content">
-                <div className="new-about-footer-brand">
-                  <h2>Empathy Bytes</h2>
-                  <p>A Georgia Tech VIP exploring technology, creativity, and community.</p>
-                </div>
-      
-                <div className="new-about-footer-links">
-                  <h3>Explore</h3>
-                  <ul>
-                    <li><Link to="/new_projects">Projects</Link></li>
-                    <li><Link to="/new_teamspage">Teams</Link></li>
-                    <li><Link to="/new_about">About</Link></li>
-                  </ul>
-                </div>
-      
-                <div className="new-about-footer-social">
-                  <h3>Follow Us!</h3>
-                  <div className="new-about-footer-icons">
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                      <img src={instagramIcon} alt="Instagram" width="20" height="20" />
-                    </a>
-                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
-                      <img src={youtubeIcon} alt="YouTube" width="20" height="20" />
-                    </a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                      <img src={linkedinIcon} alt="LinkedIn" width="20" height="20" />
-                    </a>
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-                      <img src={githubIcon} alt="GitHub" width="20" height="20" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </footer>
+      <NewFooter />
     </>
   );
 }

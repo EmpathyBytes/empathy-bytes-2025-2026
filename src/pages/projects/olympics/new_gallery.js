@@ -1,7 +1,10 @@
 import "react-photo-album/styles.css";
-import Layout from "../../../components/layout";
 import React, { useState } from "react";
 import { graphql } from "gatsby";
+import NewNavbar from "../../../components/new_navbar";
+import NewFooter from "../../../components/new_footer";
+import "../../../styles/new_navstyles.css";
+import "../../../styles/all.css";
 import PhotoAlbum from "react-photo-album";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
@@ -54,10 +57,12 @@ const getFilename = (url = "") =>
     .filter(Boolean);
 
   return (
-    <Layout>
+    <>
+    <NewNavbar />
     <div
       style={{
         padding: "2vw",
+        paddingTop: "calc(96px + 2vw)",
         backgroundColor: "#FDFBF6",
         minHeight: "100vh",
         textAlign: "center",
@@ -150,7 +155,8 @@ const getFilename = (url = "") =>
         }))}
       />
     </div>
-    </Layout>
+    <NewFooter />
+    </>
   );
 };
 

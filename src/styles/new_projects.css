@@ -49,14 +49,38 @@ body {
 
 .new-projects-filter {
     margin-bottom: 71px;
+    --filter-chip-bg: rgba(70, 110, 139, 0.4);
+    --filter-chip-text-color: #345A70;
+    --filter-chip-selected-bg: #466E8B;
+}
+
+.new-projects-filter .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+}
+
+.new-projects-filter .filter-chip {
+    padding: 12px 28px;
+    border: 2px solid #466E8B;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.new-projects-filter .filter-chip:hover,
+.new-projects-filter .filter-chip-selected {
+    background-color: #466E8B;
+    color: #FFFFFF;
 }
 
 .new-projects-sort-heading {
-    margin: 0 0 71px;
+    margin: 0 0 32px;
     color: var(--new-projects-text-color);
-    font-family: 'Roboto', sans-serif;
-    font-size: clamp(2rem, 3.3vw, 3rem);
-    font-weight: 400;
+    font-family: 'Roboto Slab', serif;
+    font-size: 2rem;
+    font-weight: 500;
     line-height: 1.2;
 }
 

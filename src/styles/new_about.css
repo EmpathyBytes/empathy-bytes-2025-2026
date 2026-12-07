@@ -11,7 +11,7 @@ body {
 /* Overall Page Layout */
 .new-about-page-container {
     background-color: #FFFFFF;
-    color: #000000;
+    color: var(--color-brand-black);
     width: 100% !important;
     box-sizing: border-box;
     margin: 0 !important;
@@ -22,7 +22,7 @@ body {
     font-family: 'Roboto Slab', serif;
     font-size: 3.5rem;
     font-weight: normal;
-    color: #000000;
+    color: var(--color-brand-black);
     padding: 150px 80px 24px 80px !important;
     margin-top: 24px !important;
     margin-bottom: 0;
@@ -71,7 +71,7 @@ body {
     font-family: "Roboto Slab", serif;
     font-size: 2.5rem;
     font-weight: normal;
-    color: #000000;
+    color: var(--color-brand-black);
     margin-top: 0;
     margin-bottom: 40px;
 }
@@ -80,7 +80,7 @@ body {
     font-size: 1.1rem;
     line-height: 1.6;
     max-width: 1200px;
-    color: #333333;
+    color: var(--color-brand-gray);
     margin-bottom: 24px;
 }
 
@@ -92,7 +92,7 @@ body {
 
 /* Contact Cards Section */
 .contact-section {
-    background-color: #BBE6F2;
+    background-color: var(--color-brand-secondary);
     padding: 80px;
     text-align: left;
 }
@@ -101,7 +101,7 @@ body {
     font-family: "Roboto Slab", serif;
     font-size: 2.5rem;
     font-weight: normal;
-    color: #000000;
+    color: var(--color-brand-black);
     margin-top: 0;
     margin-bottom: 40px;
 }
@@ -115,7 +115,7 @@ body {
     padding: 20px;
     border-radius: 12px;
     text-align: left;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .contact-cards-container,
@@ -139,12 +139,12 @@ body {
 .contact-name {
     font-weight: 600;
     font-size: 1.1rem;
-    color: #000000;
+    color: var(--color-brand-black);
     margin: 0 0 4px 0;
 }
 
 .contact-email {
-    color: #466E8B;
+    color: var(--color-brand-accentblue);
     text-decoration: none;
     font-size: 0.95rem;
 }
@@ -169,7 +169,7 @@ body {
 .social-circle-placeholder {
     width: 70px;
     height: 70px;
-    background-color: #466E8B;
+    background-color: var(--color-brand-accentblue);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -198,7 +198,7 @@ body {
     font-family: "Roboto Slab", serif;
     font-size: 2.5rem;
     font-weight: normal;
-    color: #000000;
+    color: var(--color-brand-black);
     margin-top: 0;
     margin-bottom: 40px;
 }
@@ -213,13 +213,13 @@ body {
 .faq-item {
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
 }
 
 .faq-question-bar {
     width: 100%;
     font-family: "Roboto Slab", serif;
-    background-color: #466E8B;
+    background-color: var(--color-brand-accentblue);
     color: #FFFFFF;
     border: none;
     padding: 20px 24px;
@@ -260,7 +260,7 @@ body {
 }
 
 .faq-answer-content p {
-    color: #333333;
+    color: var(--color-brand-gray);
     margin: 0;
 }
 
@@ -310,13 +310,13 @@ body {
 }
 
 .about-nav-text {
-  font-family: "Roboto Slab", serif;
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: #000000;
-  text-align: center;
-  transition: opacity 0.2s ease;
-  margin: 0;
+    font-family: "Roboto Slab", serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-brand-black);
+    text-align: center;
+    transition: opacity 0.2s ease;
+    margin: 0;
 }
 
 .about-nav-text:hover {
@@ -329,7 +329,7 @@ body {
 
 .new-about-footer {
     background-color: #D8BEA2 !important;
-    color: #000000 !important;
+    color: var(--color-brand-black) !important;
     padding: 48px 80px 32px 80px !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -357,7 +357,7 @@ body {
 .new-about-footer-brand p {
     font-size: 1rem;
     margin: 0;
-    color: #333333;
+    color: var(--color-brand-gray);
 }
 
 .new-about-footer-links h3,
@@ -378,7 +378,7 @@ body {
 }
 
 .new-about-footer-links a {
-    color: #000000 !important;
+    color: var(--color-brand-black) !important;
     text-decoration: underline !important;
 }
 
@@ -392,7 +392,7 @@ body {
 }
 
 .new-about-footer-icons a {
-    color: #000000;
+    color: var(--color-brand-black);
     font-weight: 500;
     text-decoration: none;
 }
@@ -406,7 +406,7 @@ body {
 .new-about-footer h3,
 .new-about-footer p,
 .new-about-footer a {
-    color: #000000 !important;
+    color: var(--color-brand-black) !important;
 }
 
 .hex {
@@ -414,34 +414,40 @@ body {
     margin: 0 auto;
     position: relative;
     width: 256px;
-    height: 221px; /* width * 0.866 */
+    height: 221px;
+    /* width * 0.866 */
     background: var(--color-offwhite);
     box-sizing: border-box;
     -webkit-clip-path: polygon(0% 50%, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%);
     -moz-clip-path: polygon(0% 50%, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%);
-  }
+}
 
-  .hex-background {
+.hex-background {
     position: absolute;
-    background-color: var(--color-offwhite); /*color of the main-background*/
-    top: 2px; /* equal to border thickness */
-    left: 2px; /* equal to border thickness */
-    width: 256px; /* container height - (border thickness * 2) */
-    height: 221px; /* container height - (border thickness * 2) */
+    background-color: var(--color-offwhite);
+    /*color of the main-background*/
+    top: 2px;
+    /* equal to border thickness */
+    left: 2px;
+    /* equal to border thickness */
+    width: 256px;
+    /* container height - (border thickness * 2) */
+    height: 221px;
+    /* container height - (border thickness * 2) */
     -webkit-clip-path: polygon(0% 50%, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%);
     -moz-clip-path: polygon(0% 50%, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%);
-  }
+}
 
-  .hex img {
+.hex img {
     position: absolute;
     width: 100%;
     height: 100%;
     object-fit: cover;
     -webkit-clip-path: polygon(0% 50%, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%);
     -moz-clip-path: polygon(0% 50%, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%);
-  }
+}
 
-  .learn-more {
+.learn-more {
     color: var(--color-brightgold);
     text-align: center;
     font-family: "Roboto Slab";
@@ -450,4 +456,4 @@ body {
     font-weight: 700;
     line-height: normal;
     text-decoration-line: underline;
-  }
+}

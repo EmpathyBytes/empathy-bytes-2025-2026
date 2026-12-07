@@ -17,7 +17,7 @@ body {
 }
 
 .new-projects-page {
-    --new-projects-text-color: #1a1a1a;
+    --new-projects-text-color: var(--color-brand-black);
 
     box-sizing: border-box;
     max-width: 1208px;
@@ -74,7 +74,7 @@ body {
 
 .new-about-footer {
     background-color: #D8BEA2 !important;
-    color: #000000 !important;
+    color: var(--color-brand-black) !important;
     padding: 48px 80px 32px 80px !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -102,7 +102,7 @@ body {
 .new-about-footer-brand p {
     font-size: 1rem;
     margin: 0;
-    color: #333333;
+    color: var(--color-brand-gray);
 }
 
 .new-about-footer-links h3,
@@ -123,7 +123,7 @@ body {
 }
 
 .new-about-footer-links a {
-    color: #000000 !important;
+    color: var(--color-brand-black) !important;
     text-decoration: underline !important;
 }
 
@@ -137,7 +137,7 @@ body {
 }
 
 .new-about-footer-icons a {
-    color: #000000;
+    color: var(--color-brand-black);
     font-weight: 500;
     text-decoration: none;
 }
@@ -151,7 +151,7 @@ body {
 .new-about-footer h3,
 .new-about-footer p,
 .new-about-footer a {
-    color: #000000 !important;
+    color: var(--color-brand-black) !important;
 }
 
 @media screen and (max-width: 1024px) {

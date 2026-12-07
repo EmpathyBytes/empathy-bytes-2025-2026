@@ -14,7 +14,8 @@ function TeamDetail() {
     // Placeholder content. Later this comes from the Drupal query via `data`.
     const team = {
         title: "Team Detail",
-        description: "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+        description: "Lorem ipsum dolor sit amet consectetur adipiscing elit. Qui in in elit dolores exercitation aliquip sint enim. In facilis repellendus fugiat incidunt nisi libero id qui cumque est. Qui enim accusamus nihil dolores nisi fugiat. Vel culpa dolore cum cupidatat amet ut mollitia odio qui dolore.",
+        description2: "Lorem ipsum dolor sit amet consectetur adipiscing elit. Qui in in elit dolores exercitation aliquip sint enim. In facilis repellendus fugiat incidunt nisi libero id qui cumque est. Qui enim accusamus nihil dolores nisi fugiat. Vel culpa dolore cum cupidatat amet ut mollitia odio qui dolore.",
         photo: null,
     };
 
@@ -27,10 +28,13 @@ function TeamDetail() {
         <Layout>
             <div className="teamdetail-page">
                 <h1 className="teamdetail-title">{team.title}</h1>
-
-                <section className="section" aria-labelledby="about-title">
+                {/* About us section with two text columns */}
+                <section className="section teamdetail-about" aria-labelledby="about-title">
                     <h2 id="about-title">About us</h2>
-                    <p>{team.description}</p>
+                    <div className="teamdetail-about-content">
+                        <p>{team.description}</p>
+                        <p>{team.description2}</p>
+                    </div>
                 </section>
 
                 <section className="section" aria-labelledby="meet-title">

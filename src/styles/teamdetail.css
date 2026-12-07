@@ -18,3 +18,41 @@
     justify-content: space-between;
     align-items: center;
 }
+
+/* Make the About us section span the full available width */
+.teamdetail-page .section.teamdetail-about {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 4rem 10%;
+    border-radius: 0;
+}
+/* Left-align the About us and adjust spacing */
+.teamdetail-page .section.teamdetail-about #about-title {
+    text-align: left;
+    width: 100%;
+    margin: 0 0 3rem;
+}
+/* Two equally sized columns for the description */
+.teamdetail-about-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+}
+/* Adjust paragraph alignment and spacing */
+.teamdetail-page .teamdetail-about-content p {
+    text-align: left;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    line-height: 1.8;
+}
+/* Stack text columns vertically on smaller screens */
+@media (max-width: 768px) {
+    .teamdetail-about-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}

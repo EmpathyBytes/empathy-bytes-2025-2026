@@ -1,0 +1,562 @@
+@import "./colors.css";
+@import "./fonts.css";
+
+
+.memoirs-page {
+  --memoirs-bg: #ffffff;
+  --memoirs-card-bg: #f6f6f6;
+  --memoirs-card-hover-bg: #efefef;
+  --memoirs-accent: var(--color-brand-accentblue, #466e8b);
+  --memoirs-accent-hover: #365770;
+  --memoirs-banner-bg: var(--color-brand-secondary, #bbe6f2);
+  --memoirs-text: var(--color-brand-black, #1b1b1b);
+  --memoirs-muted: #767676;
+  --memoirs-white: #ffffff;
+
+  --memoirs-font-heading: var(--font-h1, "Gelasio", Georgia, serif);
+  --memoirs-font-body: var(--font-body, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif);
+
+  --memoirs-max-width: 1080px;
+  --memoirs-radius-sm: 6px;
+  --memoirs-radius-md: 10px;
+  --memoirs-radius-pill: 999px;
+
+  background-color: var(--memoirs-bg);
+  color: var(--memoirs-text);
+  font-family: var(--memoirs-font-body);
+  padding-top: 2rem;
+  padding-bottom: 5rem;
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.memoirs-container {
+  max-width: var(--memoirs-max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  box-sizing: border-box;
+}
+
+
+.memoirs-header {
+  margin-bottom: 2.25rem;
+}
+
+.memoirs-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--memoirs-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-bottom: 1.25rem;
+  transition: color 0.2s ease;
+}
+
+.memoirs-back-link:hover {
+  color: var(--memoirs-accent);
+}
+
+.memoirs-page .memoirs-page-title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--memoirs-font-heading);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  color: var(--memoirs-text);
+}
+
+.memoirs-page .memoirs-section-heading {
+  margin: 0 0 1.25rem 0;
+  font-family: var(--memoirs-font-heading);
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--memoirs-accent);
+}
+
+
+.memoirs-feature-section {
+  margin-bottom: 3.5rem;
+}
+
+.memoirs-carousel-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.memoirs-carousel-track {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 1.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.memoirs-feature-card {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  border-radius: var(--memoirs-radius-md);
+  overflow: hidden;
+  min-height: 290px;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-family: inherit;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.memoirs-feature-card--active {
+  flex: 0 0 min(860px, 86vw);
+}
+
+.memoirs-feature-card--peek {
+  flex: 0 0 640px;
+  opacity: 0.45;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.memoirs-feature-card--peek:hover {
+  opacity: 0.7;
+}
+
+.memoirs-feature-card__left {
+  background-color: var(--memoirs-card-bg);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.memoirs-feature-card__quote {
+  margin: 0;
+  font-family: var(--memoirs-font-heading);
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--memoirs-text);
+}
+
+.memoirs-feature-card__author {
+  font-size: 0.9rem;
+  color: var(--memoirs-muted);
+}
+
+.memoirs-feature-card__right {
+  background-color: var(--memoirs-accent);
+  color: var(--memoirs-white);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.85rem;
+}
+
+.memoirs-feature-card__story {
+  margin: 0;
+  font-size: 0.975rem;
+  line-height: 1.6;
+  color: var(--memoirs-white);
+}
+
+.memoirs-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.memoirs-carousel-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(70, 110, 139, 0.35);
+  background: var(--memoirs-white);
+  color: var(--memoirs-accent);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.memoirs-carousel-arrow:hover {
+  background-color: var(--memoirs-accent);
+  color: var(--memoirs-white);
+}
+
+.memoirs-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.memoirs-carousel-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background-color: rgba(70, 110, 139, 0.3);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.memoirs-carousel-dot--active {
+  background-color: var(--memoirs-accent);
+  transform: scale(1.2);
+}
+
+
+.memoirs-cta-banner {
+  width: 100%;
+  background-color: var(--memoirs-banner-bg);
+  padding: clamp(2.25rem, 5vw, 3.25rem) 0;
+  margin-bottom: 4rem;
+}
+
+.memoirs-cta-banner__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.memoirs-page .memoirs-cta-banner__title {
+  margin: 0;
+  font-family: var(--memoirs-font-heading);
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  color: var(--memoirs-text);
+}
+
+.memoirs-cta-button {
+  background-color: var(--memoirs-white);
+  color: var(--memoirs-accent);
+  border: 1px solid rgba(70, 110, 139, 0.45);
+  border-radius: var(--memoirs-radius-sm);
+  padding: 0.7rem 1.75rem;
+  font-family: var(--memoirs-font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.memoirs-cta-button:hover {
+  background-color: var(--memoirs-accent);
+  color: var(--memoirs-white);
+  transform: translateY(-1px);
+}
+
+
+.memoirs-gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.memoirs-page .memoirs-gallery-header .memoirs-section-heading {
+  margin-bottom: 0;
+}
+
+.memoirs-gallery-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.memoirs-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--memoirs-accent);
+  color: var(--memoirs-white);
+  border: none;
+  border-radius: var(--memoirs-radius-pill);
+  padding: 0.55rem 1.35rem;
+  font-family: var(--memoirs-font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.memoirs-pill-btn:hover {
+  background-color: var(--memoirs-accent-hover);
+  transform: translateY(-1px);
+}
+
+.memoirs-search-pill {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--memoirs-accent);
+  border-radius: var(--memoirs-radius-pill);
+  padding: 0.35rem 0.85rem;
+  gap: 0.5rem;
+}
+
+.memoirs-search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--memoirs-white);
+  font-family: var(--memoirs-font-body);
+  font-size: 0.875rem;
+  width: 150px;
+}
+
+.memoirs-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.memoirs-search-clear {
+  background: transparent;
+  border: none;
+  color: var(--memoirs-white);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem;
+}
+
+.memoirs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.memoirs-card {
+  background-color: var(--memoirs-card-bg);
+  border: 1px solid transparent;
+  border-radius: var(--memoirs-radius-sm);
+  padding: 1.75rem;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.memoirs-card:hover,
+.memoirs-card:focus-visible {
+  background-color: var(--memoirs-card-hover-bg);
+  border-color: rgba(70, 110, 139, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  outline: none;
+}
+
+.memoirs-card__quote {
+  margin: 0;
+  font-family: var(--memoirs-font-heading);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--memoirs-text);
+}
+
+.memoirs-card__author {
+  font-size: 0.85rem;
+  color: var(--memoirs-muted);
+  margin-top: 1.5rem;
+}
+
+.memoirs-empty-state {
+  text-align: center;
+  color: var(--memoirs-muted);
+  padding: 3rem 1rem;
+  font-size: 1rem;
+}
+
+.memoirs-gallery-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+
+.memoirs-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+
+.memoirs-modal-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.15fr;
+  width: min(820px, 100%);
+  max-height: min(460px, 85vh);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-body, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.memoirs-modal-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.18);
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.memoirs-modal-close:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.memoirs-modal-card__left {
+  background-color: #ffffff;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.memoirs-modal-card__quote {
+  margin: 0;
+  font-family: var(--font-h2, "Gelasio", Georgia, serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-brand-black, #1b1b1b);
+}
+
+.memoirs-modal-card__author {
+  font-size: 0.9rem;
+  color: #767676;
+}
+
+.memoirs-modal-card__right {
+  background-color: var(--color-brand-accentblue, #466e8b);
+  color: #ffffff;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  padding-right: 1.25rem;
+  overflow: hidden;
+  display: flex;
+}
+
+.memoirs-modal-card__scroll {
+  overflow-y: auto;
+  padding-right: 1rem;
+  width: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.7) transparent;
+}
+
+.memoirs-modal-card__scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.memoirs-modal-card__scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+}
+
+.memoirs-modal-card__story {
+  margin: 0 0 1rem 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #ffffff;
+}
+
+.memoirs-modal-card__story:last-child {
+  margin-bottom: 0;
+}
+
+
+@media screen and (max-width: 960px) {
+  .memoirs-feature-card--peek {
+    display: none;
+  }
+
+  .memoirs-feature-card--active {
+    flex: 0 0 calc(100% - 2.5rem);
+    max-width: 760px;
+  }
+
+  .memoirs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .memoirs-feature-card--active {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    flex: 0 0 calc(100% - 2rem);
+  }
+
+  .memoirs-gallery-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .memoirs-gallery-actions {
+    width: 100%;
+  }
+
+  .memoirs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .memoirs-card {
+    min-height: 180px;
+  }
+
+  .memoirs-gallery-footer {
+    justify-content: center;
+  }
+
+  .memoirs-modal-card {
+    grid-template-columns: 1fr;
+    max-height: 88vh;
+  }
+
+  .memoirs-modal-close {
+    color: var(--color-brand-black, #1b1b1b);
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  .memoirs-modal-card__right {
+    max-height: 45vh;
+  }
+}

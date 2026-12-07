@@ -26,7 +26,6 @@ exports.onCreateWebpackConfig = ({
 exports.createSchemaCustomization = ({ actions }) => {
   const { createTypes } = actions;
 
-  // Explicit types so queries still work when every node leaves these fields empty
   createTypes(`
     type OlympicsTimelineEventUrl {
       value: String
@@ -41,7 +40,33 @@ exports.createSchemaCustomization = ({ actions }) => {
       field_caption: String
       field_date: Date @dateformat
     }
+
+    type PerspectiveBody {
+      value: String
+      processed: String
+    }
+
+    type node__perspective implements Node {
+      body: PerspectiveBody
+    }
   `);
+};
+
+exports.createResolvers = ({ createResolvers }) => {
+  createResolvers({
+    node__perspective: {
+      body: {
+        type: "PerspectiveBody",
+        resolve(source) {
+          if (Array.isArray(source.body)) {
+            return source.body[0] || null;
+          }
+
+          return source.body || null;
+        }
+      }
+    }
+  });
 };
 
 // Runs a GraphQL Call

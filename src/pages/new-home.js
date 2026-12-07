@@ -1,18 +1,25 @@
-import * as React from "react";
-import { graphql } from "gatsby";
+import React from "react";
+import { graphql, Link } from "gatsby";
 
 // Shared components used across the website
-import Layout from "../components/layout";
+import NewNavbar from "../components/new_navbar";
 import ImageCarousel from "../components/ImageCarousel";
 
 // Homepage-specific components
-import HomeHero from "../home/HomeHero";
-import HomeAbout from "../home/HomeAbout";
-import HomeJoin from "../home/HomeJoin";
+import NewHomeHero from "../home/NewHomeHero";
+import NewHomeAbout from "../home/NewHomeAbout";
+import NewHomeJoin from "../home/NewHomeJoin";
 
 // Website and homepage styling
-import "../styles/new-home.css";
 import "../styles/all.css";
+import "../styles/new_navstyles.css";
+import "../styles/new-home.css";
+
+// Footer social icons
+import githubIcon from "../images/socialmedia-icons/github_icon.png";
+import instagramIcon from "../images/socialmedia-icons/instagram_icon.png";
+import linkedinIcon from "../images/socialmedia-icons/linkedin_icon.png";
+import youtubeIcon from "../images/socialmedia-icons/youtube_icon.png";
 
 // Local images used as fallbacks
 import splash1 from "../images/homepage/splash1.jpg";
@@ -54,22 +61,8 @@ const homeContent = {
   },
 
   about: {
-    title: "About Us",
-    description:
-      "Empathy Bytes is a student-run research project focused on creating immersive technology and media centered around empathy. We explore unique ways to tell stories and share experiences connected to Georgia Tech.",
-    link: "/about",
-    linkText: "Read More →",
-  },
-
-  join: {
-    title: "How to Join",
-    description:
-      "Interested in joining EmpathyBytes? We're always looking for students interested in technology, storytelling, and creating meaningful experiences.",
-    steps: [
-      "Explore our projects and learn about the different teams.",
-      "Find an area that matches your interests and skills.",
-      "Reach out to the team for information about joining.",
-    ],
+    image: teampic,
+    alt: "Empathy Bytes team working together",
   },
 };
 
@@ -126,12 +119,15 @@ export default function IndexPage({ data }) {
     selectedImages.length > 0 ? selectedImages : fallbackImages;
 
   return (
-    <Layout>
+    <>
+      <NewNavbar />
+
+    <main>
       {/* Hero Section */}
-      <HomeHero {...hero} />
+      <NewHomeHero {...hero} />
 
       {/* About Us Section */}
-      <HomeAbout {...about} />
+      <NewHomeAbout {...about} />
 
       {/* Drupal-powered Image Carousel */}
       <section
@@ -142,9 +138,44 @@ export default function IndexPage({ data }) {
       </section>
 
       {/* How to Join Section */}
-      <HomeJoin {...join} />
-    </Layout>
-  );
+      <NewHomeJoin {...join} />
+    </main>
+
+    <footer className="new-about-footer">
+      <div className="new-about-footer-content">
+        <div className="new-about-footer-brand">
+          <h2> Empathy Bytes</h2>
+          <p>A Georgia Tech VIP exploring technology, creativity, and community.</p>
+        </div>
+        <div className="new-about-footer-links">
+          <h3>Explore</h3>
+          <ul>
+            <li><Link to="/new_projects">Projects</Link></li>
+            <li><Link to="/new_teamspage">Teams</Link></li>
+            <li><Link to="/new_about">About</Link></li>
+          </ul>
+        </div>
+        <div className="new-about-footer-social">
+          <h3>Follow Us!</h3>
+          <div className="new-about-footer-icons">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+              <img src={instagramIcon} alt="Instagram" width ="20" height="20" />
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
+              <img src={youtubeIcon} alt="YouTube" width="20" height="20" />
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+              <img src={linkedinIcon} alt="LinkedIn" width="20" height="20" />
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+              <img src={githubIcon} alt="GitHub" width="20" height="20" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </>
+);
 }
 
 /*

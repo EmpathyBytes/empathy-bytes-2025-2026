@@ -43,16 +43,14 @@ const isOlympics = (collection) =>
 
 const matchesCategory = (collection, category) => {
   if (category === "all") return true;
-  if (category === "olympics") return isOlympics(collection);
+  if (category === "olympics") return collection.isOlympicsProject === true;
   const title = (collection.title || "").toLowerCase();
   return (CATEGORY_KEYWORDS[category] || []).some((keyword) => title.includes(keyword));
 };
 
 // The Olympics collection has its own hub page instead of the collection template
 const collectionLink = (collection) =>
-  isOlympics(collection)
-    ? "/projects/olympics"
-    : "/project-details" + collection.path.alias;
+  collection.customLink || "/project-details" + collection.path.alias;
 
 const collectionImage = (collection) => {
   const url = collection.relationships?.field_image?.uri?.url;
@@ -62,10 +60,36 @@ const collectionImage = (collection) => {
 function NewProjectsPage({ data }) {
   const [category, setCategory] = useState("all");
 
-  // Olympics first, the same order as the current Projects page
-  const collections = [...data.collections.nodes].sort(
-    (a, b) => Number(isOlympics(b)) - Number(isOlympics(a))
-  );
+  // Finding the original olympics collection
+  const olympicsCollection = data.collections.nodes.find(isOlympics);
+
+  // Creating separate timeline and gallery cards
+  const olympicsProjects = olympicsCollection
+    ? [
+        {
+          ...olympicsCollection,
+          id: "olympics-timeline",
+          title: "Olympics Timeline",
+          customLink: "/projects/olympics/timeline",
+          isOlympicsProject: true,
+        },
+        {
+          ...olympicsCollection,
+          id: "olympics-gallery",
+          title: "Olympics Gallery",
+          customLink: "/projects/olympics/gallery",
+          isOlympicsProject: true,
+        },
+      ]
+    : [];
+
+  // replacing the original olympics card with two new cards
+  const collections = [
+    ...olympicsProjects,
+    ...data.collections.nodes.filter(
+      (collection) => !isOlympics(collection)
+    ),
+  ];
   const visibleCollections = collections.filter((collection) => matchesCategory(collection, category));
 
   return (

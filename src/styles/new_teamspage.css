@@ -1,12 +1,14 @@
-body, html {
-    background-color:#ffffff !important;
+body,
+html {
+    background-color: #ffffff !important;
 }
 
 .teams-container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 80px 20px 120px 20px !important;
-    background-color: #ffffff;;
+    background-color: #ffffff;
+    ;
 }
 
 .teams-header {
@@ -17,12 +19,12 @@ body, html {
     font-size: 3rem;
     font-weight: 700;
     margin-bottom: 12px;
-    color: #000000;
+    color: var(--color-brand-black);
 }
 
 .teams-header p {
     font-size: 1.25rem;
-    color: #000000;
+    color: var(--color-brand-black);
 }
 
 .teams-list {
@@ -48,7 +50,7 @@ body, html {
 
 .team-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0,0.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0, 0.1);
 }
 
 .team-card-image {
@@ -73,7 +75,7 @@ body, html {
 
 .new-about-footer {
     background-color: #D8BEA2;
-    color: #000000;
+    color: var(--color-brand-black);
     padding: 48px 80px 32px 80px;
     width: 100%;
     max-width: 100% !important;
@@ -101,7 +103,7 @@ body, html {
 .new-about-footer-brand p {
     font-size: 1rem;
     margin: 0;
-    color: #333333;
+    color: var(--color-brand-gray);
 }
 
 .new-about-footer-links h3,
@@ -122,7 +124,7 @@ body, html {
 }
 
 .new-about-footer-links a {
-    color: #000000 !important;
+    color: var(--color-brand-black) !important;
     text-decoration: underline !important;
 }
 
@@ -136,7 +138,7 @@ body, html {
 }
 
 .new-about-footer-icons a {
-    color: #000000;
+    color: var(--color-brand-black);
     font-weight: 500;
     text-decoration: none;
 }
@@ -150,5 +152,5 @@ body, html {
 .new-about-footer h3,
 .new-about-footer p,
 .new-about-footer a {
-    color: #000000 !important;
+    color: var(--color-brand-black) !important;
 }

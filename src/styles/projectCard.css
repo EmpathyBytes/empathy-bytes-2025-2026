@@ -10,8 +10,8 @@
     border-radius: var(--project-card-radius, 50px) 0 
                    var(--project-card-radius, 50px) 0;
     overflow: hidden;
-    background-color: var(--project-card-bg, #e8e8e8);
-    color: var(--project-card-title-color, #1a1a1a);
+    background-color: var(--project-card-bg, var(--color-brand-accentblue));
+    color: var(--color-brand-white);
     text-decoration: none;
     transition: transform 0.2s ease;
 }
@@ -50,7 +50,7 @@ a.project-card:visited {
 .project-card-title {
     margin: 0;
     padding: 40px 16px 20px;
-    color: var(--project-card-title-color, #1a1a1a);
+    color: var(--color-brand-white, #1a1a1a);
     font-family: 'Roboto', sans-serif;
     font-size: 1.25rem;
     font-weight: 500;

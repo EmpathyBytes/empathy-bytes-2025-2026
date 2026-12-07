@@ -31,16 +31,16 @@ export default function NewFooter() {
         <div className="new-about-footer-social">
           <h3>Follow Us!</h3>
           <div className="new-about-footer-icons">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.instagram.com/empathy_bytes/" target="_blank" rel="noopener noreferrer">
               <img src={instagramIcon} alt="Instagram" width="20" height="20" />
             </a>
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.youtube.com/@georgiatechempathybytesvip" target="_blank" rel="noopener noreferrer">
               <img src={youtubeIcon} alt="YouTube" width="20" height="20" />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.linkedin.com/company/empathybytes/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
               <img src={linkedinIcon} alt="LinkedIn" width="20" height="20" />
             </a>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/EmpathyBytes"target="_blank" rel="noopener noreferrer">
               <img src={githubIcon} alt="GitHub" width="20" height="20" />
             </a>
           </div>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { graphql } from "gatsby";
 import NewNavbar from "../components/new_navbar";
 import NewFooter from "../components/new_footer";
@@ -34,27 +34,54 @@ const CATEGORY_KEYWORDS = {
   interviews: [],
 };
 
+// Interview collections from the old Projects page. Each one opens a folder
+// page listing its interviews (src/templates/new_collection.js).
+const INTERVIEW_COLLECTIONS = [
+  "makerspaces",
+  "miscellaneous",
+  "distance math",
+  "covid freshmen and reconnecting to campus",
+  "behind the scenes",
+];
+
+const isInterviewCollection = (collection) =>
+  INTERVIEW_COLLECTIONS.includes((collection.title || "").trim().toLowerCase());
+
 const isOlympics = (collection) =>
   (collection.title || "").trim().toLowerCase() === "olympics at georgia tech";
 
 const matchesCategory = (collection, category) => {
   if (category === "all") return true;
   if (category === "olympics") return collection.isOlympicsProject === true;
+  if (category === "interviews") return isInterviewCollection(collection);
   const title = (collection.title || "").toLowerCase();
   return (CATEGORY_KEYWORDS[category] || []).some((keyword) => title.includes(keyword));
 };
 
 // The Olympics collection has its own hub page instead of the collection template
-const collectionLink = (collection) =>
-  collection.customLink || "/project-details" + collection.path.alias;
+// Interview collections open their folder page of interviews.
+const collectionLink = (collection) => {
+  if (collection.customLink) return collection.customLink;
+  if (isInterviewCollection(collection)) return "/new_projects" + collection.path.alias;
+  return "/project-details" + collection.path.alias;
+};
 
 const collectionImage = (collection) => {
   const url = collection.relationships?.field_image?.uri?.url;
   return url ? DRUPAL_BASE_URL + url : undefined;
 };
 
-function NewProjectsPage({ data }) {
+function NewProjectsPage({ data, location }) {
   const [category, setCategory] = useState("all");
+
+  // Open a tab from the URL, e.g. /new_projects/?category=interviews
+  // (used by the "Back to Projects" link on the interview folder pages).
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(location?.search).get("category");
+    if (CATEGORY_OPTIONS.some((option) => option.value === fromUrl)) {
+      setCategory(fromUrl);
+    }
+  }, [location?.search]);
 
   // Finding the original olympics collection
   const olympicsCollection = data.collections.nodes.find(isOlympics);
@@ -66,14 +93,14 @@ function NewProjectsPage({ data }) {
           ...olympicsCollection,
           id: "olympics-timeline",
           title: "Olympics Timeline",
-          customLink: "/projects/olympics/timeline",
+          customLink: "/projects/olympics/new_timeline",
           isOlympicsProject: true,
         },
         {
           ...olympicsCollection,
           id: "olympics-gallery",
           title: "Olympics Gallery",
-          customLink: "/projects/olympics/gallery",
+          customLink: "/projects/olympics/new_gallery",
           isOlympicsProject: true,
         },
       ]

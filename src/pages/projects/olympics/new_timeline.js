@@ -232,8 +232,8 @@ function OlympicsTimelinePage({ data }) {
           }}
         >
           <div style={pageStyles.backLinkWrap}>
-            <Link to="/projects/olympics" style={pageStyles.backLink}>
-              &lt; Back to Olympics Hub
+            <Link to="/new_projects" style={pageStyles.backLink}>
+              &lt; Back to Projects
             </Link>
           </div>
           <h1 style={pageStyles.pageTitle}>Olympics @ Tech</h1>

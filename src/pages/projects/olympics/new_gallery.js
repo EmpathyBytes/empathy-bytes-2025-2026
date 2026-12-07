@@ -1,6 +1,6 @@
 import "react-photo-album/styles.css";
 import React, { useState } from "react";
-import { graphql } from "gatsby";
+import { graphql, Link } from "gatsby";
 import NewNavbar from "../../../components/new_navbar";
 import NewFooter from "../../../components/new_footer";
 import "../../../styles/new_navstyles.css";
@@ -10,6 +10,24 @@ import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import galleryMetadata from "../../../data/olympic-gallery-metadata.json"
 import "../../../styles/colors.css";
+
+// Back link styles, matching new_timeline.js
+const pageStyles = {
+  backLinkWrap: {
+    margin: "0 auto",
+    padding: "0.25rem 1rem 0",
+    display: "flex",
+  },
+  backLink: {
+    color: "#ffffff",
+    background: "var(--color-brand-accentblue)",
+    fontWeight: "bold",
+    textDecoration: "underline",
+    padding: "20px",
+    margin: "10px",
+    borderRadius: "12px",
+  },
+};
 
 const OlympicGallery = ({ data }) => {
   const [index, setIndex] = useState(-1);
@@ -68,6 +86,11 @@ const getFilename = (url = "") =>
         textAlign: "center",
       }}
     >
+      <div style={pageStyles.backLinkWrap}>
+        <Link to="/new_projects" style={pageStyles.backLink}>
+          &lt; Back to Projects
+        </Link>
+      </div>
       <h1
         style={{
           fontFamily: "Roboto Slab, serif",

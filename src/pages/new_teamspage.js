@@ -34,7 +34,7 @@ function NewTeamsPage({ data }) {
 
                         return (
                             <Link
-                            to={team.path?.alias || '#'}
+                            to={team.path}
                             key={team.id}
                             className="team-card"
                             >

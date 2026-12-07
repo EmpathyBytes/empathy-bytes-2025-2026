@@ -45,3 +45,83 @@
     align-items: center;
 }
 
+
+/* Optional YouTube videos on the team pages (components/TeamDetail.js) */
+.newteamdetail-page .team-videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 560px));
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2.5rem;
+}
+
+.newteamdetail-page .team-video {
+    margin: 0;
+}
+
+.newteamdetail-page .team-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.newteamdetail-page .team-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.newteamdetail-page .team-video figcaption {
+    margin-top: 0.75rem;
+    font-family: "Roboto Slab", serif;
+    font-size: 1rem;
+    color: #003057;
+}
+
+/* "About us" band on the team pages (components/TeamDetail.js) */
+.newteamdetail-page .team-about {
+    /* not positioned, so the header's hexagons fade over the top of the band */
+    background-color: var(--color-brand-secondary);
+    padding: 4.5rem 7% 4.5rem;
+    margin: 0;
+}
+
+.newteamdetail-page .team-about-inner {
+    max-width: 1100px;
+}
+
+.newteamdetail-page .team-about-title {
+    font-family: var(--page-title-font);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--page-title-color);
+    margin: 0 0 3rem;
+}
+
+.newteamdetail-page .team-about-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3.5rem;
+    row-gap: 1.5rem;
+}
+
+.newteamdetail-page .team-about-columns p {
+    font-family: "Outfit", sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    color: #000000;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .newteamdetail-page .team-about {
+        padding: 3rem 6%;
+    }
+
+    .newteamdetail-page .team-about-columns {
+        grid-template-columns: 1fr;
+    }
+}

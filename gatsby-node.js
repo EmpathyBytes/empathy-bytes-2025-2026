@@ -95,6 +95,15 @@ exports.createPages = async ({actions, graphql}) => {
         },
       });
 
+      // Redesigned folder page listing this collection's interviews
+      createPage({
+        path: "/new_projects" + collectionData.path.alias,
+        component: path.resolve(`src/templates/new_collection.js`),
+        context: {
+          CollectionTitle: collectionData.title,
+        },
+      });
+
       createPage({
         path: "/project-details" + collectionData.path.alias,
         component: path.resolve(`src/pages/new_details.js`),
@@ -121,6 +130,7 @@ exports.createPages = async ({actions, graphql}) => {
               field_tags {
                 relationships {
                   node__collection {
+                    title
                     path {
                       alias
                     }
@@ -146,4 +156,20 @@ exports.createPages = async ({actions, graphql}) => {
             },
         })
     );
+
+    // Redesigned interview pages, linked from the new interview folder pages
+    articles.data.allNodeArticle.nodes.forEach((articleData) => {
+      const collection =
+        articleData.relationships.field_tags[0].relationships.node__collection[0];
+
+      createPage({
+        path: "/new_projects" + collection.path.alias + articleData.path.alias,
+        component: path.resolve(`src/templates/new_article.js`),
+        context: {
+          ArticleId: articleData.id,
+          CollectionTitle: collection.title,
+          CollectionPath: collection.path.alias,
+        },
+      });
+    });
 }

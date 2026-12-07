@@ -37,13 +37,21 @@ body, html {
     height: 160px;
     border-radius: 20px;
     overflow: hidden;
-    background-color: #3B5A73;
+    background: 
+    linear-gradient(
+        90deg,
+        #466E8B 0%,
+        rgba(129, 122, 129, 0.5) 100%
+    ),
+    #ffffff;
     display: flex;
     align-items: flex-end;
     padding: 0 25px 25px;
     text-decoration: none;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+     color: #ffffff;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    
 }
 
 .team-card:hover {

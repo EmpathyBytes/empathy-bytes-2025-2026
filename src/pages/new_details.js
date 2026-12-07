@@ -3,6 +3,7 @@ import "../styles/new_details.css";
 import { graphql, Link } from "gatsby";
 import NewNavbar from "../components/new_navbar";
 import PageHeader from "../components/pageHeader";
+import "../styles/colors.css";
 
 import githubIcon from "../images/socialmedia-icons/github_icon.png";
 import instagramIcon from "../images/socialmedia-icons/instagram_icon.png";

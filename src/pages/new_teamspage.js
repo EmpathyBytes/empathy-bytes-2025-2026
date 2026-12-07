@@ -8,6 +8,7 @@ import instagramIcon from "../images/socialmedia-icons/instagram_icon.png";
 import linkedinIcon from "../images/socialmedia-icons/linkedin_icon.png";
 import youtubeIcon from "../images/socialmedia-icons/youtube_icon.png";
 import PageHeader from "../components/pageHeader";
+import "../styles/all.css";
 
 function NewTeamsPage({ data }) {
     const webName = data?.webTeam.name || "Web";

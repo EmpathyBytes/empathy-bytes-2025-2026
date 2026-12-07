@@ -1,18 +1,22 @@
-import * as React from "react";
+import React from "react";
 import { graphql } from "gatsby";
 
 // Shared components used across the website
-import Layout from "../components/layout";
+import NewNavbar from "../components/new_navbar";
+import NewFooter from "../components/new_footer";
 import ImageCarousel from "../components/ImageCarousel";
 
 // Homepage-specific components
-import HomeHero from "../home/HomeHero";
-import HomeAbout from "../home/HomeAbout";
-import HomeJoin from "../home/HomeJoin";
+import NewHomeHero from "../home/NewHomeHero";
+import NewHomeAbout from "../home/NewHomeAbout";
+import NewHomeJoin from "../home/NewHomeJoin";
 
 // Website and homepage styling
-import "../styles/homepage.css";
 import "../styles/all.css";
+import "../styles/new_navstyles.css";
+import "../styles/new-home.css";
+
+// Footer social icons
 
 // Local images used as fallbacks
 import splash1 from "../images/homepage/splash1.jpg";
@@ -47,25 +51,15 @@ const homeContent = {
   hero: {
     image: splash1,
     alt: "EmpathyBytes homepage banner",
+    titleIntro: "Welcome to",
+    title: "Empathy Bytes!",
+    subtitle:
+      "We're a Georgia Tech VIP working to create and document lived student experiences.",
   },
 
   about: {
-    title: "About Us",
-    description:
-      "Empathy Bytes is a student-run research project focused on creating immersive technology and media centered around empathy. We explore unique ways to tell stories and share experiences connected to Georgia Tech.",
-    link: "/about",
-    linkText: "Read More →",
-  },
-
-  join: {
-    title: "How to Join",
-    description:
-      "Interested in joining EmpathyBytes? We're always looking for students interested in technology, storytelling, and creating meaningful experiences.",
-    steps: [
-      "Explore our projects and learn about the different teams.",
-      "Find an area that matches your interests and skills.",
-      "Reach out to the team for information about joining.",
-    ],
+    image: teampic,
+    alt: "Empathy Bytes team working together",
   },
 };
 
@@ -122,12 +116,15 @@ export default function IndexPage({ data }) {
     selectedImages.length > 0 ? selectedImages : fallbackImages;
 
   return (
-    <Layout>
+    <>
+      <NewNavbar />
+
+    <main>
       {/* Hero Section */}
-      <HomeHero {...hero} />
+      <NewHomeHero {...hero} />
 
       {/* About Us Section */}
-      <HomeAbout {...about} />
+      <NewHomeAbout {...about} />
 
       {/* Drupal-powered Image Carousel */}
       <section
@@ -138,9 +135,12 @@ export default function IndexPage({ data }) {
       </section>
 
       {/* How to Join Section */}
-      <HomeJoin {...join} />
-    </Layout>
-  );
+      <NewHomeJoin {...join} />
+    </main>
+
+    <NewFooter />
+  </>
+);
 }
 
 /*

@@ -1,14 +1,33 @@
 import React from "react";
-import { Link } from "gatsby";
+import { Link, graphql, useStaticQuery } from "gatsby";
 import "../styles/new_navstyles.css";
 
+const DRUPAL_BASE_URL = "https://empathybytes.library.gatech.edu";
+
 const Header = () => {
+    // Same Empathy Bytes logo as the old navbar, served from Drupal
+    const data = useStaticQuery(graphql`
+        query NewNavbarLogoQuery {
+            fileFile(filename: { eq: "empbytes.png" }) {
+                uri {
+                    url
+                }
+            }
+        }
+    `);
+    const logoPath = data?.fileFile?.uri?.url;
+    const logoUrl = logoPath ? `${DRUPAL_BASE_URL}${logoPath}` : null;
+
     return (
         <header className="site-header-tan">
             <div className="nav-container">
                 <div className="nav-logo">
-                    <Link to="/" className="noUnderline">
-                    LOGO/ICON
+                    <Link to="/new-home/" className="noUnderline" aria-label="Empathy Bytes home">
+                        {logoUrl ? (
+                            <img className="nav-logo-img" src={logoUrl} alt="Empathy Bytes Logo" />
+                        ) : (
+                            "Empathy Bytes"
+                        )}
                     </Link>
                 </div>
 

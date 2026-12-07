@@ -1,16 +1,12 @@
-import React, { useState } from "react";
-import { graphql, Link } from "gatsby";
+import React, { useEffect, useState } from "react";
+import { graphql } from "gatsby";
 import NewNavbar from "../components/new_navbar";
-import Layout from "../components/layout"; // importing the navbar and footer
+import NewFooter from "../components/new_footer";
 import ProjectCard from "../components/ProjectCard";
 import FilterChips from "../components/FilterChips";
 import "../styles/new_projects.css";
 import "../styles/new_navstyles.css";
 import "../styles/all.css";
-import githubIcon from "../images/socialmedia-icons/github_icon.png";
-import instagramIcon from "../images/socialmedia-icons/instagram_icon.png";
-import linkedinIcon from "../images/socialmedia-icons/linkedin_icon.png";
-import youtubeIcon from "../images/socialmedia-icons/youtube_icon.png";
 import PageHeader from "../components/pageHeader";
 
 const DRUPAL_BASE_URL = "https://empathybytes.library.gatech.edu";
@@ -38,27 +34,54 @@ const CATEGORY_KEYWORDS = {
   interviews: [],
 };
 
+// Interview collections from the old Projects page. Each one opens a folder
+// page listing its interviews (src/templates/new_collection.js).
+const INTERVIEW_COLLECTIONS = [
+  "makerspaces",
+  "miscellaneous",
+  "distance math",
+  "covid freshmen and reconnecting to campus",
+  "behind the scenes",
+];
+
+const isInterviewCollection = (collection) =>
+  INTERVIEW_COLLECTIONS.includes((collection.title || "").trim().toLowerCase());
+
 const isOlympics = (collection) =>
   (collection.title || "").trim().toLowerCase() === "olympics at georgia tech";
 
 const matchesCategory = (collection, category) => {
   if (category === "all") return true;
   if (category === "olympics") return collection.isOlympicsProject === true;
+  if (category === "interviews") return isInterviewCollection(collection);
   const title = (collection.title || "").toLowerCase();
   return (CATEGORY_KEYWORDS[category] || []).some((keyword) => title.includes(keyword));
 };
 
 // The Olympics collection has its own hub page instead of the collection template
-const collectionLink = (collection) =>
-  collection.customLink || "/project-details" + collection.path.alias;
+// Interview collections open their folder page of interviews.
+const collectionLink = (collection) => {
+  if (collection.customLink) return collection.customLink;
+  if (isInterviewCollection(collection)) return "/new_projects" + collection.path.alias;
+  return "/project-details" + collection.path.alias;
+};
 
 const collectionImage = (collection) => {
   const url = collection.relationships?.field_image?.uri?.url;
   return url ? DRUPAL_BASE_URL + url : undefined;
 };
 
-function NewProjectsPage({ data }) {
+function NewProjectsPage({ data, location }) {
   const [category, setCategory] = useState("all");
+
+  // Open a tab from the URL, e.g. /new_projects/?category=interviews
+  // (used by the "Back to Projects" link on the interview folder pages).
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(location?.search).get("category");
+    if (CATEGORY_OPTIONS.some((option) => option.value === fromUrl)) {
+      setCategory(fromUrl);
+    }
+  }, [location?.search]);
 
   // Finding the original olympics collection
   const olympicsCollection = data.collections.nodes.find(isOlympics);
@@ -70,14 +93,14 @@ function NewProjectsPage({ data }) {
           ...olympicsCollection,
           id: "olympics-timeline",
           title: "Olympics Timeline",
-          customLink: "/projects/olympics/timeline",
+          customLink: "/projects/olympics/new_timeline",
           isOlympicsProject: true,
         },
         {
           ...olympicsCollection,
           id: "olympics-gallery",
           title: "Olympics Gallery",
-          customLink: "/projects/olympics/gallery",
+          customLink: "/projects/olympics/new_gallery",
           isOlympicsProject: true,
         },
       ]
@@ -127,39 +150,7 @@ function NewProjectsPage({ data }) {
         )}
       </main>
 
-      <footer className="new-about-footer">
-                                <div className="new-about-footer-content">
-                                  <div className="new-about-footer-brand">
-                                    <h2> Empathy Bytes</h2>
-                                    <p>A Georgia Tech VIP exploring technology, creativity, and community.</p>
-                                  </div>
-                                  <div className="new-about-footer-links">
-                                    <h3>Explore</h3>
-                                    <ul>
-                                      <li><Link to="/new_projects">Projects</Link></li>
-                                      <li><Link to="/new_teamspage">Teams</Link></li>
-                                      <li><Link to="/new_about">About</Link></li>
-                                    </ul>
-                                  </div>
-                                  <div className="new-about-footer-social">
-                                    <h3>Follow Us!</h3>
-                                    <div className="new-about-footer-icons">
-                                      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                                        <img src={instagramIcon} alt="Instagram" width ="20" height="20" />
-                                      </a>
-                                      <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
-                                        <img src={youtubeIcon} alt="YouTube" width="20" height="20" />
-                                      </a>
-                                      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                                        <img src={linkedinIcon} alt="LinkedIn" width="20" height="20" />
-                                      </a>
-                                      <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-                                        <img src={githubIcon} alt="GitHub" width="20" height="20" />
-                                      </a>
-                                    </div>
-                                  </div>
-                                </div>
-                      </footer>
+      <NewFooter />
                     </>
   );
 }

@@ -1,8 +1,7 @@
 import React, { useState } from "react"
 import All from "../images/people/fullTeam.jpg" // importing the full team picture
-import Layout from '../components/layout';
 import NewNavbar from "../components/new_navbar";
-import { Link } from "gatsby";
+import NewFooter from "../components/new_footer";
 import { graphql } from "gatsby";
 import "../styles/new_about.css"
 import"../styles/new_navstyles.css";
@@ -71,7 +70,7 @@ function NewAboutPage({ data }) {
                 <img src={All} className="about-main-image" alt="Empathy Bytes VIP full team group" />
             ) : (
                 <div className="image-placeholder main-image-placeholder">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokewidth="1.5">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                         <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
                         <circle cx="8.5" cy="8.5" r="1.5" />
                         <polyline points="21 15 16 10 5 21" />
@@ -170,40 +169,7 @@ function NewAboutPage({ data }) {
         </section>
       </div>
       
-        {/* Added the redesigned Figma footer component matching the hi-fi */}
-        <footer className="new-about-footer">
-          <div className="new-about-footer-content">
-            <div className="new-about-footer-brand">
-              <h2> Empathy Bytes</h2>
-              <p>A Georgia Tech VIP exploring technology, creativity, and community.</p>
-            </div>
-            <div className="new-about-footer-links">
-              <h3>Explore</h3>
-              <ul>
-                <li><Link to="/new_projects">Projects</Link></li>
-                <li><Link to="/new_teamspage">Teams</Link></li>
-                <li><Link to="/new_about">About</Link></li>
-              </ul>
-            </div>
-            <div className="new-about-footer-social">
-              <h3>Follow Us!</h3>
-              <div className="new-about-footer-icons">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                  <img src={instagramIcon} alt="Instagram" width ="20" height="20" />
-                </a>
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
-                  <img src={youtubeIcon} alt="YouTube" width="20" height="20" />
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                  <img src={linkedinIcon} alt="LinkedIn" width="20" height="20" />
-                </a>
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-                  <img src={githubIcon} alt="GitHub" width="20" height="20" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <NewFooter />
       </>
     );
 }

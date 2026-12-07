@@ -50,8 +50,25 @@ const isInterviewCollection = (collection) =>
 const isOlympics = (collection) =>
   (collection.title || "").trim().toLowerCase() === "olympics at georgia tech";
 
+// Standalone project pages that are not Drupal collections
+const STANDALONE_PROJECTS = [
+  {
+    id: "six-word-memoirs",
+    title: "Six-Word Memoirs",
+    customLink: "/memoirs",
+    categories: ["media"],
+  },
+  {
+    id: "perspectives",
+    title: "Perspectives of Georgia Tech",
+    customLink: "/perspectives",
+    categories: ["media"],
+  },
+];
+
 const matchesCategory = (collection, category) => {
   if (category === "all") return true;
+  if (collection.categories) return collection.categories.includes(category);
   if (category === "olympics") return collection.isOlympicsProject === true;
   if (category === "interviews") return isInterviewCollection(collection);
   const title = (collection.title || "").toLowerCase();
@@ -67,6 +84,7 @@ const collectionLink = (collection) => {
 };
 
 const collectionImage = (collection) => {
+  if (collection.image) return collection.image;
   const url = collection.relationships?.field_image?.uri?.url;
   return url ? DRUPAL_BASE_URL + url : undefined;
 };
@@ -106,9 +124,20 @@ function NewProjectsPage({ data, location }) {
       ]
     : [];
 
+  // The Perspectives card uses the first Perspective photo from Drupal
+  const perspectivePhoto =
+    data.perspectives?.nodes?.[0]?.relationships?.field_photo?.relationships
+      ?.field_media_hg_image?.uri?.url;
+  const standaloneProjects = STANDALONE_PROJECTS.map((project) =>
+    project.id === "perspectives" && perspectivePhoto
+      ? { ...project, image: DRUPAL_BASE_URL + perspectivePhoto }
+      : project
+  );
+
   // replacing the original olympics card with two new cards
   const collections = [
     ...olympicsProjects,
+    ...standaloneProjects,
     ...data.collections.nodes.filter(
       (collection) => !isOlympics(collection)
     ),
@@ -157,6 +186,21 @@ function NewProjectsPage({ data, location }) {
 
 export const query = graphql`
   query NewProjectsQuery {
+    perspectives: allNodePerspective(limit: 1) {
+      nodes {
+        relationships {
+          field_photo {
+            relationships {
+              field_media_hg_image {
+                uri {
+                  url
+                }
+              }
+            }
+          }
+        }
+      }
+    }
     collections: allNodeCollection {
       nodes {
         id

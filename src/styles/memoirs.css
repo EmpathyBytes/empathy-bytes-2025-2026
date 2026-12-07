@@ -24,7 +24,8 @@
   background-color: var(--memoirs-bg);
   color: var(--memoirs-text);
   font-family: var(--memoirs-font-body);
-  padding-top: 2rem;
+  /* 96px clears the fixed new navbar (new_navstyles.css) */
+  padding-top: calc(96px + 2rem);
   padding-bottom: 5rem;
   width: 100%;
   min-height: 100%;

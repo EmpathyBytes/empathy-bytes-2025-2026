@@ -6,7 +6,8 @@ import {
   FaChevronLeft,
   FaChevronRight,
 } from "react-icons/fa";
-import Layout from "../components/layout";
+import NewNavbar from "../components/new_navbar";
+import NewFooter from "../components/new_footer";
 import "../styles/all.css";
 import "../styles/memoirs.css";
 
@@ -182,10 +183,11 @@ export default function MemoirsPage() {
   const nextFeature = featuredMemoirs[nextFeatureIdx];
 
   return (
-    <Layout>
+    <>
+      <NewNavbar />
       <div className="memoirs-page">
         <section className="memoirs-header memoirs-container">
-          <Link to="/projects" className="memoirs-back-link">
+          <Link to="/new_projects/?category=media" className="memoirs-back-link">
             <span aria-hidden="true">←</span> Back to Projects
           </Link>
           <h1 className="memoirs-page-title">Six-Word Memoirs</h1>
@@ -449,7 +451,8 @@ export default function MemoirsPage() {
           </div>
         </div>
       )}
-    </Layout>
+      <NewFooter />
+    </>
   );
 }
 

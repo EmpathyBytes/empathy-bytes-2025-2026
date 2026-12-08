@@ -1,31 +1,7 @@
 
 import React, { useState } from "react";
+import { graphql, useStaticQuery } from "gatsby";
 import "../styles/burning-house.css";
-
-// Bedroom images
-import background from "../images/burning-house-ui/background.png";
-import bed from "../images/burning-house-ui/bed.png";
-import bookshelf from "../images/burning-house-ui/bookshelf.png";
-import bulletinboard from "../images/burning-house-ui/bulletinboard.png";
-import boardabovebed from "../images/burning-house-ui/boardabovebed.png";
-import desk from "../images/burning-house-ui/desk.png";
-import deskchair from "../images/burning-house-ui/deskchair.png";
-import laptop from "../images/burning-house-ui/laptop.png";
-import lamp from "../images/burning-house-ui/lamp.png";
-import camera from "../images/burning-house-ui/camera.png";
-import teddybear from "../images/burning-house-ui/teddybear.png";
-import trophy1 from "../images/burning-house-ui/trophy1.png";
-import trophy2 from "../images/burning-house-ui/trophy2.png";
-import blanket from "../images/burning-house-ui/blanket.png";
-import pillowpet from "../images/burning-house-ui/pillowpet.png";
-import phone from "../images/burning-house-ui/phone.png";
-import guitar from "../images/burning-house-ui/guitar.png";
-import poster from "../images/burning-house-ui/poster.png";
-import documents from "../images/burning-house-ui/documents.png";
-import epipen from "../images/burning-house-ui/epipen.png";
-import shoes from "../images/burning-house-ui/shoes.png";
-import turtle from "../images/burning-house-ui/turtle.png";
-import wallet from "../images/burning-house-ui/wallet.png";
 
 // Temporary example responses
 // Replace these with actual media team responses later.
@@ -128,11 +104,74 @@ const objectResponses = {
 };
 
 const BurningHouse = () => {
+  const data = useStaticQuery(graphql`
+    query BurningHouseImages {
+      allMediaHgImage(
+        filter: { name: { regex: "/^Burning House/i" } }
+      ) {
+        nodes {
+          id
+          name
+          relationships {
+            field_media_hg_image {
+              uri {
+                url
+              }
+            }
+          }
+        }
+      }
+    }
+  `);
+
+  const images = {};
+
+  data.allMediaHgImage.nodes.forEach((node) => {
+    const name = node.name
+      .replace(/^Burning House\s*-\s*/i, "")
+      .trim()
+      .toLowerCase();
+
+    const path =
+      node.relationships?.field_media_hg_image?.uri?.url;
+
+    if (path) {
+      images[name] = new URL(
+        path,
+        "https://empathybytes.library.gatech.edu"
+      ).href;
+    }
+  });
+
+  const background = images["background"];
+  const bed = images["bed"];
+  const bookshelf = images["bookshelf"];
+  const bulletinboard = images["board"];
+  const desk = images["desk"];
+  const deskchair = images["chair"];
+  const laptop = images["laptop"];
+  const lamp = images["lamp"];
+  const camera = images["camera"];
+  const teddybear = images["teddy bear"] || images["teddybear"];
+  const trophy2 = images["trophy 1"];
+  const blanket = images["blanket"];
+  const pillowpet = images["pillow pet"];
+  const phone = images["phone"];
+  const guitar = images["guitar"];
+  const poster = images["poster"];
+  const documents = images["documents"];
+  const epipen = images["epipen"];
+  const shoes = images["shoes"];
+  const turtle = images["turtle"];
+  const wallet = images["wallet"];
   const [selectedObject, setSelectedObject] = useState(null);
   const [currentResponse, setCurrentResponse] = useState(0);
 
   // Open popup for the selected object
   const openPopup = (objectName) => {
+    console.log("Clicked object:", objectName);
+    console.log("Responses:", objectResponses[objectName]);
+  
     setSelectedObject(objectName);
     setCurrentResponse(0);
   };
@@ -182,11 +221,7 @@ const BurningHouse = () => {
         />
 
         {/* Wall decorations */}
-        <img
-          src={boardabovebed}
-          alt=""
-          className="room-object room-window"
-        />
+    
 
         <img
           src={bulletinboard}
@@ -274,15 +309,7 @@ const BurningHouse = () => {
           <img src={camera} alt="" />
         </button>
 
-        {/* First trophy */}
-        <button
-          type="button"
-          className="room-object room-trophy1"
-          onClick={() => openPopup("Trophy")}
-          aria-label="View trophy responses"
-        >
-          <img src={trophy1} alt="" />
-        </button>
+        
 
         {/* Second trophy */}
         <button

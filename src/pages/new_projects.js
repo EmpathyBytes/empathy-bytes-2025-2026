@@ -8,6 +8,7 @@ import "../styles/new_projects.css";
 import "../styles/new_navstyles.css";
 import "../styles/all.css";
 import PageHeader from "../components/pageHeader";
+import buzzingThoughtsLogo from "../images/emotions_page_ui/buzzing_thoughts_logo_gold.png";
 
 const DRUPAL_BASE_URL = "https://empathybytes.library.gatech.edu";
 
@@ -63,6 +64,14 @@ const STANDALONE_PROJECTS = [
     title: "Perspectives of Georgia Tech",
     customLink: "/perspectives",
     categories: ["media"],
+  },
+  {
+    id: "emotions-map",
+    title: "Emotions Map",
+    customLink: "/emotions-page",
+    categories: ["web"],
+    image: buzzingThoughtsLogo,
+    imageFit: "contain",
   },
 ];
 
@@ -171,6 +180,7 @@ function NewProjectsPage({ data, location }) {
                 title={collection.title}
                 link={collectionLink(collection)}
                 image={collectionImage(collection)}
+                imageFit={collection.imageFit}
               />
             ))}
           </div>

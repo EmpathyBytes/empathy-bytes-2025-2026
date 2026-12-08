@@ -1,6 +1,8 @@
 import React from 'react';
-import Layout from '../components/layout';
+import NewNavbar from '../components/new_navbar';
+import NewFooter from '../components/new_footer';
 import "../styles/all.css";
+import "../styles/new_navstyles.css";
 import "../styles/emotions-page.css";
 import loadable from '@loadable/component';
 
@@ -10,11 +12,15 @@ const Map = loadable(() => import('../components/Map'), {
 
 const EmotionsPage = () => {
     return (
-        <Layout>
-            <div className="emotions-map-container">
-                <Map style={{ height: '100%', width: '100%' }} />
-            </div>
-        </Layout>
+        <>
+            <NewNavbar />
+            <main className="emotions-page">
+                <div className="emotions-map-container">
+                    <Map style={{ height: '100%', width: '100%' }} />
+                </div>
+            </main>
+            <NewFooter />
+        </>
     );
 };
 

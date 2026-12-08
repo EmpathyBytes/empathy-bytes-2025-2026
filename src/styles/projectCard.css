@@ -36,6 +36,17 @@
     object-fit: cover;
 }
 
+/* Logos: show the whole image on white instead of cropping it */
+.project-card-image--contain {
+    background-color: #ffffff;
+}
+
+.project-card-image--contain img {
+    object-fit: contain;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
 .project-card-image-placeholder {
     width: 100%;
     height: 100%;

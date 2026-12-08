@@ -13,15 +13,16 @@ import "../styles/projectCard.css";
  * @param {string} props.link - Gatsby path the card links to.
  * @param {string} [props.image] - Image URL. Without one, a placeholder block is shown.
  * @param {string} [props.imageAlt] - Alt text for the image. Defaults to the title.
+ * @param {"cover"|"contain"} [props.imageFit] - "contain" shows the whole image (for logos) on a white background.
  * @returns {JSX.Element}
  *
  * @example
  * <ProjectCard title="Makerspaces" link="/projects/makerspaces" image={url} />
  */
-export default function ProjectCard({ title, link, image, imageAlt }) {
+export default function ProjectCard({ title, link, image, imageAlt, imageFit = "cover" }) {
     return (
         <Link to={link} className="project-card">
-            <div className="project-card-image">
+            <div className={`project-card-image${imageFit === "contain" ? " project-card-image--contain" : ""}`}>
                 {image ? (
                     <img src={image} alt={imageAlt || title} loading="lazy" decoding="async" />
                 ) : (

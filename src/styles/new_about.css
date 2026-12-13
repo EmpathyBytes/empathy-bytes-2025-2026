@@ -115,7 +115,7 @@ body {
     padding: 20px;
     border-radius: 12px;
     text-align: left;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 
 .contact-cards-container,
@@ -213,7 +213,7 @@ body {
 .faq-item {
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
 }
 
 .faq-question-bar {
@@ -310,13 +310,13 @@ body {
 }
 
 .about-nav-text {
-    font-family: "Roboto Slab", serif;
-    font-size: 1.25rem;
-    font-weight: 500;
-    color: var(--color-brand-black);
-    text-align: center;
-    transition: opacity 0.2s ease;
-    margin: 0;
+  font-family: "Roboto Slab", serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-brand-black);
+  text-align: center;
+  transition: opacity 0.2s ease;
+  margin: 0;
 }
 
 .about-nav-text:hover {
@@ -327,127 +327,39 @@ body {
     text-decoration: none;
 }
 
-.new-about-footer {
-    background-color: #D8BEA2 !important;
-    color: var(--color-brand-black) !important;
-    padding: 48px 80px 32px 80px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    margin: 60px 0 0 0 !important;
-}
-
-.new-about-footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding-bottom: 40px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
-}
-
-.new-about-footer-brand h2 {
-    font-family: "Roboto Slab", serif;
-    font-size: 2rem;
-    font-weight: 500;
-    margin: 0 0 10px 0;
-}
-
-.new-about-footer-brand p {
-    font-size: 1rem;
-    margin: 0;
-    color: var(--color-brand-gray);
-}
-
-.new-about-footer-links h3,
-.new-about-footer-social h3 {
-    font-family: "Roboto Slab", serif;
-    font-size: 1.25rem;
-    font-weight: 500;
-    margin: 0 0 15px 0;
-}
-
-.new-about-footer-links ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.new-about-footer-links a {
-    color: var(--color-brand-black) !important;
-    text-decoration: underline !important;
-}
-
-.new-about-footer-links a:hover {
-    text-decoration: underline;
-}
-
-.new-about-footer-icons {
-    display: flex;
-    gap: 16px;
-}
-
-.new-about-footer-icons a {
-    color: var(--color-brand-black);
-    font-weight: 500;
-    text-decoration: none;
-}
-
-.new-about-footer-icons a:hover {
-    text-decoration: underline;
-}
-
-.new-about-footer,
-.new-about-footer h2,
-.new-about-footer h3,
-.new-about-footer p,
-.new-about-footer a {
-    color: var(--color-brand-black) !important;
-}
-
 .hex {
     display: block;
     margin: 0 auto;
     position: relative;
     width: 256px;
-    height: 221px;
-    /* width * 0.866 */
+    height: 221px; /* width * 0.866 */
     background: var(--color-offwhite);
     box-sizing: border-box;
     -webkit-clip-path: polygon(0% 50%, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%);
     -moz-clip-path: polygon(0% 50%, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%);
-}
+  }
 
-.hex-background {
+  .hex-background {
     position: absolute;
-    background-color: var(--color-offwhite);
-    /*color of the main-background*/
-    top: 2px;
-    /* equal to border thickness */
-    left: 2px;
-    /* equal to border thickness */
-    width: 256px;
-    /* container height - (border thickness * 2) */
-    height: 221px;
-    /* container height - (border thickness * 2) */
+    background-color: var(--color-offwhite); /*color of the main-background*/
+    top: 2px; /* equal to border thickness */
+    left: 2px; /* equal to border thickness */
+    width: 256px; /* container height - (border thickness * 2) */
+    height: 221px; /* container height - (border thickness * 2) */
     -webkit-clip-path: polygon(0% 50%, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%);
     -moz-clip-path: polygon(0% 50%, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%);
-}
+  }
 
-.hex img {
+  .hex img {
     position: absolute;
     width: 100%;
     height: 100%;
     object-fit: cover;
     -webkit-clip-path: polygon(0% 50%, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%);
     -moz-clip-path: polygon(0% 50%, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%);
-}
+  }
 
-.learn-more {
+  .learn-more {
     color: var(--color-brightgold);
     text-align: center;
     font-family: "Roboto Slab";
@@ -456,4 +368,4 @@ body {
     font-weight: 700;
     line-height: normal;
     text-decoration-line: underline;
-}
+  }

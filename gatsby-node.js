@@ -26,7 +26,6 @@ exports.onCreateWebpackConfig = ({
 exports.createSchemaCustomization = ({ actions }) => {
   const { createTypes } = actions;
 
-  // Explicit types so queries still work when every node leaves these fields empty
   createTypes(`
     type OlympicsTimelineEventUrl {
       value: String
@@ -41,12 +40,46 @@ exports.createSchemaCustomization = ({ actions }) => {
       field_caption: String
       field_date: Date @dateformat
     }
+
+    type PerspectiveBody {
+      value: String
+      processed: String
+    }
+
+    type node__perspective implements Node {
+      body: PerspectiveBody
+    }
   `);
+};
+
+exports.createResolvers = ({ createResolvers }) => {
+  createResolvers({
+    node__perspective: {
+      body: {
+        type: "PerspectiveBody",
+        resolve(source) {
+          if (Array.isArray(source.body)) {
+            return source.body[0] || null;
+          }
+
+          return source.body || null;
+        }
+      }
+    }
+  });
 };
 
 // Runs a GraphQL Call
 exports.createPages = async ({actions, graphql}) => {
     const { createPage, createRedirect } = actions;
+
+    // The redesigned home page now lives at "/" (src/pages/index.js)
+    createRedirect({
+      fromPath: "/new-home",
+      toPath: "/",
+      isPermanent: true,
+      redirectInBrowser: true,
+    });
 
     createRedirect({
       fromPath: "/olympic-timeline",
@@ -95,6 +128,15 @@ exports.createPages = async ({actions, graphql}) => {
         },
       });
 
+      // Redesigned folder page listing this collection's interviews
+      createPage({
+        path: "/new_projects" + collectionData.path.alias,
+        component: path.resolve(`src/templates/new_collection.js`),
+        context: {
+          CollectionTitle: collectionData.title,
+        },
+      });
+
       createPage({
         path: "/project-details" + collectionData.path.alias,
         component: path.resolve(`src/pages/new_details.js`),
@@ -121,6 +163,7 @@ exports.createPages = async ({actions, graphql}) => {
               field_tags {
                 relationships {
                   node__collection {
+                    title
                     path {
                       alias
                     }
@@ -146,4 +189,20 @@ exports.createPages = async ({actions, graphql}) => {
             },
         })
     );
+
+    // Redesigned interview pages, linked from the new interview folder pages
+    articles.data.allNodeArticle.nodes.forEach((articleData) => {
+      const collection =
+        articleData.relationships.field_tags[0].relationships.node__collection[0];
+
+      createPage({
+        path: "/new_projects" + collection.path.alias + articleData.path.alias,
+        component: path.resolve(`src/templates/new_article.js`),
+        context: {
+          ArticleId: articleData.id,
+          CollectionTitle: collection.title,
+          CollectionPath: collection.path.alias,
+        },
+      });
+    });
 }

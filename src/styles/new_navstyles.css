@@ -24,6 +24,17 @@
     letter-spacing: 0.5px;
 }
 
+.nav-logo a {
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo-img {
+    display: block;
+    height: 56px;
+    width: auto;
+}
+
 .nav-links {
     display: flex;
     color: #000000;

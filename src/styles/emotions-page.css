@@ -19,6 +19,17 @@
     height: 100%;
 }
 
+/* The new navbar is fixed and 96px tall: start the map below it and
+   fill the rest of the screen, with the footer after the map. */
+.emotions-page {
+    padding-top: 96px;
+}
+
+.emotions-page .emotions-map-container {
+    height: calc(100vh - 96px);
+    overflow: hidden;
+}
+
 .emotions-map-container {
     flex: 1; 
     width: 100%;

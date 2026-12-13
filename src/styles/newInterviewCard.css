@@ -1,0 +1,87 @@
+/* NewInterviewCard (src/components/NewInterviewCard.js)
+ * Same shape and colors as ProjectCard (projectCard.css). */
+
+.interview-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 50px 0 50px 0;
+    overflow: hidden;
+    background-color: var(--color-brand-accentblue, #466E8B);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.interview-card:hover,
+.interview-card:focus-visible {
+    transform: translateY(-4px);
+}
+
+/* Beat the site-wide a:link color */
+a.interview-card:link,
+a.interview-card:visited {
+    color: var(--color-brand-white, #ffffff);
+}
+
+.interview-card-image {
+    aspect-ratio: 478 / 290;
+    overflow: hidden;
+    border-radius: 50px 0 50px 0;
+    background-color: #cccccc;
+}
+
+.interview-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.interview-card-image-placeholder {
+    width: 100%;
+    height: 100%;
+}
+
+.interview-card-body {
+    padding: 28px 24px 32px;
+}
+
+.interview-card-title {
+    margin: 0 0 8px;
+    color: var(--color-brand-white, #ffffff);
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.interview-card-meta {
+    margin: 0 0 14px;
+    color: var(--color-brand-secondary, #BBE6F2);
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+}
+
+.interview-card-blurb {
+    margin: 0;
+    color: var(--color-brand-white, #ffffff);
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    text-align: left;
+    /* Keep cards an even height: show the first 4 lines */
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media screen and (max-width: 768px) {
+    .interview-card,
+    .interview-card-image {
+        border-radius: 30px 0 30px 0;
+    }
+
+    .interview-card-body {
+        padding: 20px 16px 24px;
+    }
+}

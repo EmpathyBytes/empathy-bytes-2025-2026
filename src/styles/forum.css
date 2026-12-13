@@ -1,0 +1,277 @@
+
+/* ==========================================
+   FORUM PAGE
+========================================== */
+
+.forum-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 70px 20px 100px;
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  background-color: #f5f7f9;
+}
+
+/* ==========================================
+   MAIN FORM CARD
+========================================== */
+
+.forum-card {
+  width: 100%;
+  max-width: 650px;
+
+  padding: 42px 48px;
+  box-sizing: border-box;
+
+  border-radius: 16px;
+  background-color: #003057;
+  color: #ffffff;
+
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+/* ==========================================
+   FORM HEADING
+========================================== */
+
+.forum-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #b3a369;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.forum-card h1 {
+  margin: 0;
+
+  color: #ffffff;
+  font-family: "Roboto Slab", serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+}
+
+.forum-title-line {
+  width: 45px;
+  height: 3px;
+  margin: 15px 0 18px;
+
+  background-color: #eaaa00;
+}
+
+.forum-card-header p {
+  margin: 0 0 30px;
+
+  color: #dce5ed;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   FORM FIELDS
+========================================== */
+
+.forum-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.forum-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.forum-field label {
+  color: #ffffff;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.forum-field input:not([type="file"]),
+.forum-field select,
+.forum-field textarea {
+  width: 100%;
+  padding: 13px 14px;
+
+  box-sizing: border-box;
+  border: 1px solid #8da6ba;
+  border-radius: 6px;
+
+  background-color: #ffffff;
+  color: #172b3b;
+
+  font-family: "Roboto", sans-serif;
+  font-size: 0.95rem;
+}
+
+.forum-field textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.forum-field input:focus,
+.forum-field select:focus,
+.forum-field textarea:focus {
+  outline: 2px solid #eaaa00;
+  outline-offset: 2px;
+}
+
+.forum-optional {
+  margin-left: 7px;
+  color: #bdcbd6;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+/* ==========================================
+   PHOTO UPLOAD
+========================================== */
+
+.forum-upload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 16px;
+  border: 1px dashed #829eb5;
+  border-radius: 8px;
+
+  cursor: pointer;
+  background-color: #0c426d;
+
+  overflow-wrap: anywhere;
+}
+
+.forum-upload:hover {
+  background-color: #15527f;
+}
+
+.forum-upload-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+
+  border-radius: 6px;
+  background-color: #eaaa00;
+  color: #003057;
+
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.forum-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+.forum-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 13px 24px;
+
+  border: none;
+  border-radius: 30px;
+
+  background-color: #eaaa00;
+  color: #003057;
+
+  font-family: "Roboto Slab", serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.forum-submit:hover {
+  background-color: #f4c344;
+}
+
+.forum-message {
+  margin: 0;
+  padding: 12px;
+
+  border-radius: 6px;
+  background-color: #174a71;
+  color: #ffffff;
+
+  font-family: "Roboto", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   FOOTER FIX
+========================================== */
+
+#page-container:has(.forum-page) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#content-wrap:has(.forum-page) {
+  flex: 1 0 auto;
+  padding-bottom: 0;
+}
+
+#page-container:has(.forum-page) #footer {
+  position: relative;
+  left: auto;
+  bottom: auto;
+
+  width: 100%;
+  height: auto;
+  min-height: 5rem;
+
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+  .forum-page {
+    padding: 35px 14px 60px;
+  }
+
+  .forum-card {
+    padding: 28px 22px;
+    border-radius: 12px;
+  }
+
+  .forum-form {
+    gap: 18px;
+  }
+
+  .forum-submit {
+    width: 100%;
+  }
+}

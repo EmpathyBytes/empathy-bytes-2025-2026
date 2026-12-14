@@ -2,14 +2,13 @@
 .project-details-container {
   width: 100%;
   box-sizing: border-box;
-  padding: 40px 4% 80px;
+  padding: 40px 0 240px;
   min-height: 100vh;
-  padding-bottom: 240px
 }
 
-/* Content */
+/* The original content used 82% of the page width left after 4% padding on each side. */
 .project-content {
-  width: 82%;
+  width: 75.44%;
   max-width: 900px;
   margin: 0 auto;
 }
@@ -37,20 +36,28 @@
   overflow: hidden;
 }
 
-/* Description */
+/* Let the background fill the page and apply the width limit to the text inside. */
+.project-description-band {
+  margin-top: clamp(40px, 9vw, 108px);
+  padding: clamp(32px, 6vw, 72px) 0;
+  background-color: #f2f2f2;
+}
+
+/* Flow one project summary across two balanced columns. */
 .project-description-placeholder {
-  width: 100%;
-  margin: 24px auto 0;
+  column-count: 2;
+  column-gap: min(5vw, 56px);
+  overflow-wrap: anywhere;
   font-size: 14px;
-  line-height: 1.5;
-  color: inherit;
+  line-height: 1.85;
+  color: #111;
   text-align: left;
 }
 
 /* Responsive layout */
 @media (max-width: 768px) {
   .project-details-container {
-    padding: 28px 5% 280px;
+    padding: 28px 0 280px;
   }
 
   .project-title {
@@ -59,13 +66,12 @@
   }
 
   .project-content {
-    width: 100%;
+    width: 90%;
   }
 
-  .project-image-placeholder,
+  /* Use one column so the text stays readable on narrow screens. */
   .project-description-placeholder {
-    width: 100%;
-    box-sizing: border-box;
+    column-count: 1;
   }
 }
 

@@ -80,18 +80,18 @@ function NewAboutPage({ data }) {
             )}
       </div>
 
-        {/* About Us Paragraphs Section */}
-        <section className="about-description-section">
-            <h2> About Us</h2>
-            <p className="paragraph-new-about">
+        {/* Keep the background full width while the inner container limits the text width. */}
+        <section className="about-description-section" aria-labelledby="about-description-title">
+          <div className="about-description-content">
+            <h2 id="about-description-title">About us</h2>
+            <p>
               Empathy Bytes is organized into sub-teams that specialize in different areas of research while contributing to shared project goals. Within these groups, students pursue personal research interests and practice project-management skills and terminology.
             </p>
-            <p className="paragraph-new-about">
+            <p>
               Current technologies include React, GatsbyJS, Drupal, and GraphQL for the Web team; Adobe Creative Cloud for the Media team; Unity and Blender for the Emerging Tech team; and Swift for the App team.
             </p>
+          </div>
         </section>
-
-        <div className="section-white-bar"></div>
 
           {/* Contact Cards Section */}
           <section className="contact-section">

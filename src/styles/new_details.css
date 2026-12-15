@@ -102,7 +102,7 @@
     left: 5rem;
     z-index: 10;
     margin: 0;
-    color: #000000;
+    color: var(--color-brand-black);
     text-decoration: none;
     font-size: 1rem;
     font-weight: 500;
@@ -110,7 +110,7 @@
 
 .team-header .back-link,
 .team-header .back-link:visited {
-    color: #000;
+    color: var(--color-brand-black);
 }
 
 .back-link:hover {

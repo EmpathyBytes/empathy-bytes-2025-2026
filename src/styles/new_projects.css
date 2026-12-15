@@ -17,7 +17,7 @@ body {
 }
 
 .new-projects-page {
-    --new-projects-text-color: #1a1a1a;
+    --new-projects-text-color: var(--color-brand-black);
 
     box-sizing: border-box;
     max-width: 1208px;
@@ -51,7 +51,7 @@ body {
     margin-bottom: 71px;
     --filter-chip-bg: rgba(70, 110, 139, 0.4);
     --filter-chip-text-color: #345A70;
-    --filter-chip-selected-bg: #466E8B;
+    --filter-chip-selected-bg: var(--color-brand-accentblue);
 }
 
 .new-projects-filter .filter-chips {
@@ -62,7 +62,7 @@ body {
 
 .new-projects-filter .filter-chip {
     padding: 12px 28px;
-    border: 2px solid #466E8B;
+    border: 2px solid var(--color-brand-accentblue);
     border-radius: 50px;
     font-size: 1rem;
     font-weight: 500;
@@ -71,7 +71,7 @@ body {
 
 .new-projects-filter .filter-chip:hover,
 .new-projects-filter .filter-chip-selected {
-    background-color: #466E8B;
+    background-color: var(--color-brand-accentblue);
     color: #FFFFFF;
 }
 

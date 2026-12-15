@@ -11,7 +11,7 @@ body {
 /* Overall Page Layout */
 .new-about-page-container {
     background-color: #FFFFFF;
-    color: #000000;
+    color: var(--color-brand-black);
     width: 100% !important;
     box-sizing: border-box;
     margin: 0 !important;
@@ -22,7 +22,7 @@ body {
     font-family: 'Roboto Slab', serif;
     font-size: 3.5rem;
     font-weight: normal;
-    color: #000000;
+    color: var(--color-brand-black);
     padding: 150px 80px 24px 80px !important;
     margin-top: 24px !important;
     margin-bottom: 0;
@@ -82,6 +82,17 @@ body {
     font-family: var(--font-h2);
     font-size: var(--font-size-h2);
     font-weight: normal;
+    color: var(--color-brand-black);
+    margin-top: 0;
+    margin-bottom: 40px;
+}
+
+.paragraph-new-about {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 1200px;
+    color: var(--color-brand-gray);
+    margin-bottom: 24px;
     line-height: 1.3;
     color: #000000;
     margin: 0;
@@ -105,7 +116,7 @@ body {
 
 /* Contact Cards Section */
 .contact-section {
-    background-color: #BBE6F2;
+    background-color: var(--color-brand-secondary);
     padding: 80px;
     text-align: left;
 }
@@ -114,7 +125,7 @@ body {
     font-family: "Roboto Slab", serif;
     font-size: 2.5rem;
     font-weight: normal;
-    color: #000000;
+    color: var(--color-brand-black);
     margin-top: 0;
     margin-bottom: 40px;
 }
@@ -152,12 +163,12 @@ body {
 .contact-name {
     font-weight: 600;
     font-size: 1.1rem;
-    color: #000000;
+    color: var(--color-brand-black);
     margin: 0 0 4px 0;
 }
 
 .contact-email {
-    color: #466E8B;
+    color: var(--color-brand-accentblue);
     text-decoration: none;
     font-size: 0.95rem;
 }
@@ -182,7 +193,7 @@ body {
 .social-circle-placeholder {
     width: 70px;
     height: 70px;
-    background-color: #466E8B;
+    background-color: var(--color-brand-accentblue);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -211,7 +222,7 @@ body {
     font-family: "Roboto Slab", serif;
     font-size: 2.5rem;
     font-weight: normal;
-    color: #000000;
+    color: var(--color-brand-black);
     margin-top: 0;
     margin-bottom: 40px;
 }
@@ -232,7 +243,7 @@ body {
 .faq-question-bar {
     width: 100%;
     font-family: "Roboto Slab", serif;
-    background-color: #466E8B;
+    background-color: var(--color-brand-accentblue);
     color: #FFFFFF;
     border: none;
     padding: 20px 24px;
@@ -273,7 +284,7 @@ body {
 }
 
 .faq-answer-content p {
-    color: #333333;
+    color: var(--color-brand-gray);
     margin: 0;
 }
 
@@ -326,7 +337,7 @@ body {
   font-family: "Roboto Slab", serif;
   font-size: 1.25rem;
   font-weight: 500;
-  color: #000000;
+  color: var(--color-brand-black);
   text-align: center;
   transition: opacity 0.2s ease;
   margin: 0;

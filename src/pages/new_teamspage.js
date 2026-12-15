@@ -4,6 +4,7 @@ import NewNavbar from "../components/new_navbar";
 import NewFooter from "../components/new_footer";
 import '../styles/new_teamspage.css';
 import PageHeader from "../components/pageHeader";
+import "../styles/all.css";
 
 function NewTeamsPage({ data }) {
     const webName = data?.webTeam.name || "Web";

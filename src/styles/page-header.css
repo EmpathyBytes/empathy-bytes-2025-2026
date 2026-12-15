@@ -7,8 +7,8 @@
   --page-title-font: "Gelasio", serif;
   --page-title-size: 48px;
   --page-title-weight: 500;        
-  --page-title-color: #1B1B1B;   
-  --page-subtitle-color: #4f4f4f;  
+  --page-title-color: var(--color-brand-black);   
+  --page-subtitle-color: var(--color-brand-gray);  
   --page-title-line-height: 1.2;   /* Figma shows "-", so placeholder */
   --page-header-padding: 10rem 7% 4rem; /* top | left/right | bottom */
 

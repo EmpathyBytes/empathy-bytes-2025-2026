@@ -112,7 +112,7 @@
     font-family: "Outfit", sans-serif;
     font-size: 15px;
     line-height: 1.75;
-    color: #000000;
+    color: var(--color-brand-black);
     margin: 0;
 }
 

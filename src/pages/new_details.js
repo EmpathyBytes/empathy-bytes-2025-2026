@@ -4,6 +4,7 @@ import { graphql, Link } from "gatsby";
 import NewNavbar from "../components/new_navbar";
 import NewFooter from "../components/new_footer";
 import PageHeader from "../components/pageHeader";
+import "../styles/colors.css";
 
 
 const DRUPAL_BASE_URL = "https://empathybytes.library.gatech.edu";

@@ -64,12 +64,23 @@ body {
 /* Descriptions */
 .about-description-section {
     background-color: #F2F2F2;
-    padding: 80px;
+    padding: clamp(40px, 6vw, 80px) 5%;
+    margin-bottom: clamp(48px, 7vw, 100px);
+}
+
+.about-description-content {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(40px, 6vw, 80px) clamp(32px, 4vw, 52px);
 }
 
 .about-description-section h2 {
-    font-family: "Roboto Slab", serif;
-    font-size: 2.5rem;
+    /* Span the full grid so both paragraphs start on the same row below the heading. */
+    grid-column: 1 / -1;
+    font-family: var(--font-h2);
+    font-size: var(--font-size-h2);
     font-weight: normal;
     color: var(--color-brand-black);
     margin-top: 0;
@@ -82,12 +93,25 @@ body {
     max-width: 1200px;
     color: var(--color-brand-gray);
     margin-bottom: 24px;
+    line-height: 1.3;
+    color: #000000;
+    margin: 0;
 }
 
-.section-white-bar {
-    width: 10%;
-    height: 150px;
-    background-color: #FFFFFF;
+.about-description-content p {
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    line-height: 1.8;
+    color: #333333;
+    margin: 0;
+}
+
+/* Stack the paragraphs in reading order when two columns would be too narrow. */
+@media (max-width: 640px) {
+    .about-description-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
 }
 
 /* Contact Cards Section */

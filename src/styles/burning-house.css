@@ -1,0 +1,525 @@
+
+/* ==========================================
+   MAIN BURNING HOUSE PAGE
+========================================== */
+
+.burning-house {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background-color: #bce8f3;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   BEDROOM CONTAINER AND BACKGROUND
+========================================== */
+
+.bedroom-container {
+  position: absolute;
+
+  /* Keep original scene proportions */
+  width: max(100vw, calc(100dvh * 1512 / 982));
+  max-width: none;
+  aspect-ratio: 1512 / 982;
+  height: auto;
+
+  /* Center and enlarge bedroom */
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.12);
+  transform-origin: center center;
+
+  margin: 0;
+  overflow: visible;
+}
+
+.bedroom-background {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* ==========================================
+   ALL ROOM OBJECTS
+========================================== */
+
+.room-object {
+  position: absolute;
+  display: block;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 2;
+
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+
+.room-object img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Hover and keyboard focus */
+
+button.room-object:hover {
+  filter: brightness(1.1)
+    drop-shadow(0 0 8px rgba(255, 195, 65, 0.7));
+}
+
+button.room-object:focus-visible {
+  outline: 3px solid #d9a441;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+/* ==========================================
+   MAIN FURNITURE POSITIONS
+========================================== */
+
+/* Original board above bed */
+.room-window {
+  left: 15.9%;
+  top: 30.8%;
+  width: 16.1%;
+  height: 33%;
+  z-index: 2;
+  cursor: default;
+}
+
+/* Bed */
+.room-bed {
+  left: 11.1%;
+  top: 68.7%;
+  width: 26.3%;
+  height: 31.3%;
+  z-index: 2;
+}
+
+/* Bulletin board */
+.room-bulletinboard {
+  left: 37.3%;
+  top: 48%;
+  width: 23%;
+  height: 22.5%;
+  z-index: 2;
+  cursor: default;
+}
+
+/* Desk */
+.room-desk {
+  left: 37.5%;
+  top: 75%;
+  width: 23.5%;
+  height: 20%;
+  z-index: 2;
+}
+
+/* Desk chair */
+.room-chair {
+  left: 43.8%;
+  top: 73%;
+  width: 11%;
+  height: 24%;
+  z-index: 7;
+}
+
+/* Laptop */
+.room-laptop {
+  left: 46%;
+  top: 68.5%;
+  width: 8.2%;
+  height: 8.5%;
+  z-index: 5;
+}
+
+/* Lamp */
+.room-lamp {
+  left: 38.5%;
+  top: 67.5%;
+  width: 8%;
+  height: 9%;
+  z-index: 6;
+}
+
+/* Bookshelf */
+.room-bookshelf {
+  left: 63.4%;
+  top: 28.5%;
+  width: 26.5%;
+  height: 65%;
+  z-index: 3;
+}
+
+/* Teddy bear on bookshelf */
+.room-teddy {
+  left: 66%;
+  top: 66%;
+  width: 6%;
+  height: 12%;
+  z-index: 6;
+}
+
+/* Camera moved up onto middle shelf */
+.room-camera {
+  left: 74%;
+  top: 57%;
+  width: 7%;
+  height: 7%;
+  z-index: 6;
+}
+
+/* First trophy */
+.room-trophy1 {
+  left: 72.5%;
+  top: 32%;
+  width: 6.5%;
+  height: 9%;
+  z-index: 5;
+}
+
+/* Second trophy */
+.room-trophy2 {
+  left: 79%;
+  top: 32%;
+  width: 6.5%;
+  height: 9%;
+  z-index: 5;
+}
+
+/* ==========================================
+   POSTER - COMPLETELY COVERS ORIGINAL BOARD
+========================================== */
+
+.room-poster {
+  left: 15.9%;
+  top: 30.8%;
+  width: 16.1%;
+  height: 33%;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.room-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* Hide original board when poster is present */
+.room-window:has(~ .room-poster) {
+  visibility: hidden;
+}
+
+/* ==========================================
+   NEW OBJECTS - BED AREA
+========================================== */
+
+/* Blanket */
+.room-blanket {
+  left: 12%;
+  top: 79%;
+  width: 13%;
+  height: 12%;
+  z-index: 6;
+}
+
+/* Childhood pillow pet */
+.room-pillowpet {
+  left: 18%;
+  top: 69%;
+  width: 9%;
+  height: 9%;
+  z-index: 6;
+}
+
+/* Phone */
+.room-phone {
+  left: 27%;
+  top: 82%;
+  width: 4%;
+  height: 7%;
+  z-index: 8;
+}
+
+/* Wallet */
+.room-wallet {
+  left: 22%;
+  top: 85%;
+  width: 5%;
+  height: 5%;
+  z-index: 8;
+}
+
+/* EpiPen */
+.room-epipen {
+  left: 20%;
+  top: 86%;
+  width: 5%;
+  height: 6%;
+  z-index: 8;
+}
+
+/* Backpack */
+.room-backpack {
+  left: 36%;
+  top: 85%;
+  width: 8%;
+  height: 13%;
+  z-index: 8;
+}
+
+/* ==========================================
+   NEW OBJECTS - DESK
+========================================== */
+
+/* Important documents */
+.room-documents {
+  left: 54%;
+  top: 70%;
+  width: 6%;
+  height: 8%;
+  z-index: 6;
+}
+
+/* ==========================================
+   NEW OBJECTS - BOOKSHELF AND FLOOR
+========================================== */
+
+/* Guitar leaning beside bookshelf */
+.room-guitar {
+  left: 58%;
+  top: 64%;
+  width: 12%;
+  height: 32%;
+  z-index: 7;
+}
+
+/* Turtle replaces old camera position */
+.room-turtle {
+  left: 82.5%;
+  top: 83%;
+  width: 5.5%;
+  height: 6.5%;
+  z-index: 7;
+}
+
+/* Shoes on floor */
+.room-shoes {
+  left: 79%;
+  top: 91%;
+  width: 11%;
+  height: 8%;
+  z-index: 8;
+}
+
+/* ==========================================
+   POPUP OVERLAY
+========================================== */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================
+   INFORMATION POPUP
+========================================== */
+
+.item-popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 65%;
+  max-width: 450px;
+  max-height: 80%;
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  background-color: #e3be85;
+  padding: 30px;
+  border-radius: 8px;
+  color: #442d16;
+
+  z-index: 101;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.item-popup h2 {
+  margin: 0 0 15px;
+  font-size: 24px;
+  color: #ffffff;
+}
+
+.item-popup h3 {
+  font-size: 18px;
+  color: #442d16;
+  margin: 0 0 12px;
+}
+
+.item-popup p {
+  color: #442d16;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+/* ==========================================
+   POPUP RESPONSE CONTENT
+========================================== */
+
+.popup-response {
+  margin-top: 15px;
+}
+
+.popup-response p {
+  margin: 10px 0;
+}
+
+.popup-response .response-author {
+  font-size: 13px;
+  font-style: italic;
+  color: #704018;
+  margin-top: 15px;
+}
+
+/* ==========================================
+   POPUP CLOSE BUTTON
+========================================== */
+
+.popup-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+
+  background: transparent;
+  border: none;
+  color: #b44b35;
+
+  font-size: 26px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.popup-close:hover {
+  transform: scale(1.2);
+  color: #9a5a13;
+}
+
+/* ==========================================
+   POPUP RESPONSE NAVIGATION
+========================================== */
+
+.popup-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.popup-navigation button {
+  background: transparent;
+  border: none;
+  color: #442d16;
+  font-size: 26px;
+  cursor: pointer;
+  padding: 5px 12px;
+  transition: transform 0.2s ease;
+}
+
+.popup-navigation button:hover {
+  transform: scale(1.2);
+  color: #9a5a13;
+}
+
+.popup-navigation span {
+  font-size: 15px;
+  font-weight: bold;
+  color: #442d16;
+}
+
+.item-popup .response-count {
+  font-size: 12px;
+  color: #704018;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1024px) {
+  .item-popup {
+    width: 75%;
+    padding: 24px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 768px) {
+  .item-popup {
+    width: 85%;
+    max-width: 400px;
+    padding: 20px;
+  }
+
+  .item-popup h2 {
+    font-size: 20px;
+  }
+
+  .item-popup h3 {
+    font-size: 16px;
+  }
+
+  .item-popup p {
+    font-size: 14px;
+  }
+
+  .popup-navigation button {
+    font-size: 22px;
+  }
+
+  .popup-navigation span {
+    font-size: 13px;
+  }
+}
+
+/* ==========================================
+   REMOVE DEFAULT PAGE SPACING
+========================================== */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}

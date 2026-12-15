@@ -73,6 +73,19 @@ const STANDALONE_PROJECTS = [
     image: buzzingThoughtsLogo,
     imageFit: "contain",
   },
+  {
+    id: "stories-from-stingers",
+    title: "Stories from Stingers",
+    customLink: "/notes",
+    categories: ["media"],
+  },
+  {
+    id: "burning-house",
+    title: "Burning House",
+    customLink: "/burning-house",
+    categories: ["media"],
+    imageFit: "contain",
+  },
 ];
 
 const matchesCategory = (collection, category) => {
@@ -137,9 +150,19 @@ function NewProjectsPage({ data, location }) {
   const perspectivePhoto =
     data.perspectives?.nodes?.[0]?.relationships?.field_photo?.relationships
       ?.field_media_hg_image?.uri?.url;
+  // Stories from Stingers uses the first handwritten note scan, and
+  // Burning House uses its bed illustration, both from Drupal.
+  const notePhoto = data.notes?.nodes?.[0]?.relationships?.field_note?.uri?.url;
+  const burningHousePhoto =
+    data.burningHouse?.nodes?.[0]?.relationships?.field_media_hg_image?.uri?.url;
+  const drupalCovers = {
+    perspectives: perspectivePhoto,
+    "stories-from-stingers": notePhoto,
+    "burning-house": burningHousePhoto,
+  };
   const standaloneProjects = STANDALONE_PROJECTS.map((project) =>
-    project.id === "perspectives" && perspectivePhoto
-      ? { ...project, image: DRUPAL_BASE_URL + perspectivePhoto }
+    drupalCovers[project.id]
+      ? { ...project, image: DRUPAL_BASE_URL + drupalCovers[project.id] }
       : project
   );
 
@@ -206,6 +229,31 @@ export const query = graphql`
                   url
                 }
               }
+            }
+          }
+        }
+      }
+    }
+    notes: allNodeHa(filter: { status: { eq: true } }, limit: 1) {
+      nodes {
+        relationships {
+          field_note {
+            uri {
+              url
+            }
+          }
+        }
+      }
+    }
+    burningHouse: allMediaHgImage(
+      filter: { name: { eq: "Burning House - Bed" } }
+      limit: 1
+    ) {
+      nodes {
+        relationships {
+          field_media_hg_image {
+            uri {
+              url
             }
           }
         }

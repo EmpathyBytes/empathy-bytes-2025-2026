@@ -160,11 +160,14 @@ function NewProjectsPage({ data, location }) {
     "stories-from-stingers": notePhoto,
     "burning-house": burningHousePhoto,
   };
-  const standaloneProjects = STANDALONE_PROJECTS.map((project) =>
-    drupalCovers[project.id]
-      ? { ...project, image: DRUPAL_BASE_URL + drupalCovers[project.id] }
-      : project
-  );
+  const standaloneProjects = STANDALONE_PROJECTS
+    // Keep the project definition and route available while temporarily hiding its card.
+    .filter((project) => project.id !== "burning-house")
+    .map((project) =>
+      drupalCovers[project.id]
+        ? { ...project, image: DRUPAL_BASE_URL + drupalCovers[project.id] }
+        : project
+    );
 
   // replacing the original olympics card with two new cards
   const collections = [

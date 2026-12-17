@@ -1,0 +1,79 @@
+name: Publish Web documentation to GitHub Wiki
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'scripts/build_wiki.py'
+      - 'scripts/check_wiki.py'
+      - 'scripts/sync_wiki.py'
+      - '.github/workflows/publish-wiki.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'docs/**'
+      - 'scripts/build_wiki.py'
+      - 'scripts/check_wiki.py'
+      - 'scripts/sync_wiki.py'
+      - '.github/workflows/publish-wiki.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Wiki pages and validate local links
+        run: python3 scripts/build_wiki.py
+      - name: Ensure generated Wiki links resolve
+        run: python3 scripts/check_wiki.py
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: validate
+    runs-on: ubuntu-latest
+    concurrency:
+      group: empathybytes-wiki-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Wiki
+        run: python3 scripts/build_wiki.py
+      - name: Clone Wiki and synchronize managed pages
+        env:
+          WIKI_PUSH_TOKEN: ${{ secrets.WIKI_PUSH_TOKEN }}
+          WIKI_ADOPT_EXISTING: 'false'
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${WIKI_PUSH_TOKEN}" ]]; then
+            echo 'Missing WIKI_PUSH_TOKEN repository secret.' >&2
+            exit 1
+          fi
+          # Token is only supplied to git through an HTTP authorization header;
+          # it is not embedded in a remote URL or printed to workflow logs.
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$WIKI_PUSH_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="$AUTH_HEADER"
+          git clone "https://github.com/${REPOSITORY}.wiki.git" wiki-checkout
+          unset AUTH_HEADER
+          if [[ "${WIKI_ADOPT_EXISTING}" == 'true' ]]; then
+            python3 scripts/sync_wiki.py --generated wiki-dist --wiki wiki-checkout --adopt-existing
+          else
+            python3 scripts/sync_wiki.py --generated wiki-dist --wiki wiki-checkout
+          fi
+          cd wiki-checkout
+          git config user.name 'EmpathyBytes Wiki Publisher'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '*.md' .wiki-managed-files
+          if git diff --cached --quiet; then
+            echo 'Wiki already up to date.'
+          else
+            git commit -m 'Synchronize Web documentation from repository'
+            git push origin HEAD
+          fi

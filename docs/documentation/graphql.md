@@ -59,7 +59,7 @@ Validate the exact relation path, potential missing values and the source's retu
 
 ## Programmatically generated pages
 
-The Drive code walkthrough shows a template query accepting an ID parameter, and `gatsby-node.js` using `createPage` to pass page context. This lets the same template render many Drupal-backed articles or collections.
+A Gatsby template can accept an ID from `gatsby-node.js` page context. This lets the same template render many Drupal-backed articles or collections.
 
 - `gatsby-node.js`: identifies records and creates paths with page context.
 - `src/templates/...`: contains the query and React layout.
@@ -71,7 +71,6 @@ The Drive code walkthrough shows a template query accepting an ID parameter, and
 
 Check whether the Drupal item is published, its fields and relationships exist, the Gatsby schema has sourced the new data, the query returns records, and the site has been rebuilt when necessary. See [Troubleshooting](troubleshooting.md).
 
-**Sources:** *Onboarding - Backend* (2024–25), *Code Walkthrough: GraphQL Query to React Component* (Dec 2024), *Drupal Guide* (Spring 2026).
 
 ## Practical query verification before editing a component
 

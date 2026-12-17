@@ -1,21 +1,16 @@
 # Technical documentation
 
-Current reference for Gatsby/React and Drupal-backed Web development. If your task is a setup task, start with [Onboarding](../onboarding/README.md) first.
+Use these guides when you're working on the EmpathyBytes website. If this is your first week, start with [Onboarding](../onboarding/README.md).
 
-| Topic | Reference |
-|---|---|
-| System design and data flow | [Architecture](architecture.md) |
-| UI components and responsive layouts | [Frontend](frontend.md) |
-| Design baseline and accessible content | [Style & accessibility](style-guide.md) |
-| Drupal content management | [Drupal](drupal.md) |
-| Gatsby GraphQL queries and templates | [GraphQL](graphql.md) |
-| Troubleshooting | [Troubleshooting](troubleshooting.md) |
-| Production deployment | [Deployment](deployment.md) — **requires lead approval** |
-| Documentation standards | [Contributing to docs](contributing.md) |
+| I'm working on... | Read this |
+| --- | --- |
+| Understanding how the site works | [Architecture](architecture.md) |
+| React components and page layouts | [Frontend](frontend.md) |
+| UI styling or accessibility | [Style guide](style-guide.md) |
+| Editing or troubleshooting CMS content | [Drupal](drupal.md) |
+| GraphQL fields, queries, or media | [GraphQL](graphql.md) |
+| A build or runtime error | [Troubleshooting](troubleshooting.md) |
+| Releasing changes | [Deployment](deployment.md) — ask a maintainer first |
+| Updating this Wiki | [Contributing to docs](contributing.md) |
 
-**Coverage:** Derived from the Web-specific Drive documentation; old semester indexes and proposed automation are not treated as production runbooks.
-
-## Additional references
-
-- [Content lifecycle: from Drupal to the deployed site](content-lifecycle.md)
-- [Maintaining the Web docs](maintaining-docs.md)
+You can also read about the [content lifecycle](content-lifecycle.md) or [maintaining documentation](maintaining-docs.md).

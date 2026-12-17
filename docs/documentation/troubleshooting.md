@@ -39,16 +39,14 @@ Proposed fix / next diagnostic step:
 
 ## Gatsby and GraphQL
 
-When a Gatsby data source is unavailable, GraphQL types can be missing and dependent pages may fail. Check the actual `gatsby-source-drupal` configuration, source accessibility and schema. **Do not immediately install `gatsby-source-drupal@latest` or upgrade Three.js**: the historical guide suggests broad upgrades, but they can create new incompatibilities and lockfile changes. Open a scoped dependency issue only if version drift is demonstrated.
+When a Gatsby data source is unavailable, GraphQL types can be missing and dependent pages may fail. Check the actual `gatsby-source-drupal` configuration, source accessibility and schema. **Do not immediately install `gatsby-source-drupal@latest` or upgrade Three.js**: broad upgrades can create new incompatibilities and lockfile changes. Open a scoped dependency issue only if version drift is demonstrated.
 
 For a stale local schema, ask the lead whether `gatsby clean` followed by `npm run develop` is appropriate. It clears generated build caches; capture the original error first.
 
 ## React rendering
 
-Check the browser console, page query results, SSR/browser-only APIs and component imports before changing Gatsby configuration flags. The historical guide's `DEV_SSR` advice was configuration-specific and is **not a universal fix**.
+Check the browser console, page query results, SSR/browser-only APIs and component imports before changing Gatsby configuration flags. Only change Gatsby configuration when the error points to that setting.
 
 ## Escalation
 
 If the problem involves production credentials, permissions, Drupal structure or Plesk deployment, stop and ask a Web/backend lead. Never paste tokens, access URLs or private logs into a public issue.
-
-**Sources:** *Backend Troubleshooting Guide*, *Onboarding - Web General Onboarding*, *Drupal Guide*, historical Knowledge Boards.

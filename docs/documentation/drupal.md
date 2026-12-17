@@ -42,5 +42,3 @@ Use [GraphQL](graphql.md) for query inspection and [Troubleshooting](troubleshoo
 ## Administration boundaries
 
 The original guide contains account creation and role/permissions instructions. Those details are **intentionally not copied** into a potentially public GitHub documentation tree. Keep approved administrative procedures in access-controlled team documentation.
-
-**Source:** Google Drive *Drupal Guide — Empathy Bytes Drupal Documentation Spring 2026*. Administrative UI labels and deployment triggers require lead confirmation.

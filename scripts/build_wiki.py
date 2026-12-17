@@ -15,6 +15,10 @@ SOURCE = ROOT / 'docs'
 SECTION = {'onboarding': 'Onboarding', 'documentation': 'Documentation',
            'archive': 'Archive', 'notebooks': 'Notebooks'}
 
+# Keep onboarding in the order a new contributor should follow it.
+ONBOARDING_ORDER = ['general', 'frontend', 'backend', 'github-workflow',
+                    'first-contribution', 'training']
+
 
 def slug(path: Path) -> str:
     relative = path.relative_to(SOURCE)
@@ -85,7 +89,11 @@ def main():
     sidebar = ['**[EmpathyBytes Web Wiki](Home)**', '']
     for key,title in SECTION.items():
         sidebar.extend([f'**[{title}]({title})**', ''])
-        subsection = sorted(p for p in files if p.parent == SOURCE/key and p.name != 'README.md')
+        subsection = sorted(
+            (p for p in files if p.parent == SOURCE/key and p.name != 'README.md'),
+            key=lambda p: (ONBOARDING_ORDER.index(p.stem) if p.stem in ONBOARDING_ORDER else 100, p.stem)
+            if key == 'onboarding' else (0, p.stem)
+        )
         for p in subsection:
             page = mapping[p.resolve()]
             # Use human-friendly title, keep slug stable.

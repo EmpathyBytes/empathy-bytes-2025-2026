@@ -1,6 +1,6 @@
 # Contributing to Web docs
 
-These rules keep the new GitHub documentation navigable and prevent the same duplication that accumulated across semester Google Drive indexes.
+Use these guidelines when adding or updating a Web team guide.
 
 ## Where does a document go?
 
@@ -28,7 +28,7 @@ These rules keep the new GitHub documentation navigable and prevent the same dup
 - Never copy account information, access tokens, passwords, invitation URLs, privileged webhook links or personal contracts into Git.
 - Prefer short source attributions or internal review-only audit IDs over links that assume public Drive access.
 - Do not represent historical experiments (such as deployment webhook research) as current production systems.
-- Keep any source files in Drive until migration has been reviewed and approved.
+- Keep restricted sources in approved team storage.
 
 ## Archive entry format
 

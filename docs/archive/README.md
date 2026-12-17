@@ -1,6 +1,6 @@
 # Archive — legacy Web resources
 
-> **Historical only. Do not follow these materials for current development, onboarding or production deployment.**
+> These are older notes. For current setup or development, start with [Onboarding](../onboarding/README.md) or [Technical documentation](../documentation/README.md).
 
 The archive preserves Web context without recreating the old Google Drive duplication. Each legacy item receives a date, a reason for archiving, and a pointer to its current replacement (if any).
 

@@ -1,51 +1,33 @@
-# Maintaining Web documentation
+# Keeping the Wiki up to date
 
-This page explains how to avoid recreating the Google Drive problem: multiple semester copies that all appear to be current.
+When something changes, update the existing guide instead of adding another semester's copy of the same instructions.
 
-## One maintained page per topic
+## Update a page
 
-1. Look for an existing page in [the hub](../README.md) before creating another.
-2. Put task-oriented steps in [`onboarding/`](../onboarding/README.md); deeper explanation and reference in [`documentation/`](README.md).
-3. When a procedure changes, **edit its existing canonical page** and review incoming links. Do not add a new semester-named version of it.
-4. Keep unique historical discoveries under [`archive/`](../archive/README.md), labeled with year, source and verification status.
-5. Include a clear owner/reviewer and date when verifying sensitive operational instructions.
+1. Find the relevant page from the [Wiki homepage](../README.md).
+2. Check the current repository or ask the responsible team member before changing technical instructions.
+3. Write the steps a teammate actually needs to follow. Include the expected result and common errors.
+4. Update links from other pages if you've moved or renamed anything.
+5. Preview the page and check that commands and links work.
+6. Ask for a review when the instructions involve CMS administration, permissions, or deployment.
 
-## Suggested page header
+## Where things belong
 
-```markdown
-# Topic title
+- [Onboarding](../onboarding/README.md): setup and first-task instructions.
+- [Documentation](README.md): technical guides for ongoing work.
+- [Archive](../archive/README.md): older decisions and superseded materials.
+- [Notebooks](../notebooks/README.md): approved Web-specific examples.
 
-> Status: Current / Needs verification / Historical
-> Last verified: YYYY-MM-DD or Not yet verified
-> Verified against: commit or branch name (if applicable)
-> Owner/reviewer: Web lead or designated maintainer
-```
+## Editing process
 
-Use **Current** only after an owner checks the real repository or service. For a migrated Google Doc, add a **Source** link at the end, and explain significant modifications rather than presenting a rewrite as a verbatim transcript.
+The current PR includes a script that generates the Wiki from Markdown files in `docs/`. **While that synchronization is active, edit the Markdown source in the main repository**, or your direct Wiki changes may be overwritten on the next publish.
 
-## Documentation PR checklist
+If the team switches to editing pages directly in GitHub Wiki, retire the automatic sync first and update this section to describe the new process. Don't use both approaches without an agreed source of truth.
 
-- [ ] Is this Web-related and appropriate for the target repository's visibility?
-- [ ] Is there exactly one canonical current page for this topic?
-- [ ] Are commands, filenames, URLs and UI labels tested where feasible?
-- [ ] Are screenshots accessible, reasonably sized, and accompanied by written explanations?
-- [ ] Do internal Markdown links resolve from the file's location?
-- [ ] Are time-sensitive claims marked with a verification date?
-- [ ] Is historical research described as a finding or proposal, not a deployed feature?
-- [ ] Have secret values, access links, personal names, and internal admin endpoints been removed?
+## Quick checklist
 
-## Handling source links and assets
-
-- Use a **relative link** for a Markdown page in this repo and a normal link for an authorized external reference.
-- If a Drive source is restricted or personally identifying, preserve its identity in an **internal migration inventory**; avoid linking it from public documentation.
-- Do not bulk commit PDF slide decks, recordings, or high-resolution images. Retain them in approved storage and document their purpose.
-- Keep a replacement pointer when archiving superseded instructions; never use archive documents to override maintained guides.
-
-## When older and newer sources disagree
-
-1. Verify the current repo's `package.json` and relevant implementation.
-2. Check the team's approved Drupal/Plesk/Figma configuration with an authorized maintainer.
-3. Update the single canonical guide with the verified answer.
-4. Document the older behavior only as historical context.
-
-The migration audit and ticket plan in the downloadable review package are **internal/review-only**; they are not part of the publishable `/docs` tree.
+- [ ] A new member can follow the instructions without needing the original author.
+- [ ] The guide uses current file names and commands.
+- [ ] Links work.
+- [ ] Historical material is clearly separated from current instructions.
+- [ ] No passwords, access tokens, private links, or personal data are included.

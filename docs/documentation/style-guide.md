@@ -33,18 +33,17 @@ The Spring 2026 Web notes emphasize ongoing **mobile audits** and ensuring Media
 3. Keep Drupal-backed assets replaceable without editing every React component.
 4. Review the implemented page against approved Figma frames on desktop and mobile.
 
-**Sources:** *Style Sheet*, *Onboarding - UX Basics*, Spring 2026 Web training/knowledge-transfer documents.
 
 ## Accessible UI review checklist
 
 For each redesigned Web page, reviewers should check keyboard navigation, visible focus, sensible headings, image alternatives, contrast, readable text sizes, and layouts that remain usable at phone widths. These checks supplement—not replace—the approved current Figma designs and team feedback.
 
-The 2025 Drive stylesheet describes a historic palette and typography. **Do not apply it blindly** if the active Figma or updated CSS differs. Preserve the historic reference in the [source catalog](../archive/source-catalog.md) until a design lead verifies the current standard.
+Older team style references may not match current designs. **Do not apply it blindly** if the active Figma or updated CSS differs. Preserve the historic reference in the [source catalog](../archive/source-catalog.md) until a design lead verifies the current standard.
 
 ## Source-of-truth hierarchy
 
 1. Current, approved Figma frames and decisions from the Web/design leads.
 2. Reusable styles and tokens in the checked-out repository (`src/styles/`, including any current `colors.css`).
-3. This page as a migration reference; the 2025 palette and fonts are **historical until approved**.
+3. Check current styles and approved designs before copying any older font or color values.
 
 When these disagree, log the mismatch in the PR instead of silently enforcing historical values.

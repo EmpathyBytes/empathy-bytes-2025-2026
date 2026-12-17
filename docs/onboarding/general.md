@@ -1,72 +1,63 @@
-# General Web onboarding
+# Set up the Web team website
 
-> **Status:** Repository path, `master`, `package.json` scripts and Gatsby Drupal plugin checked against the public GitHub `master` branch on December 1, 2026. Node version and full fresh-device setup still need testing. Do not use the old `empathy-bytes-2023`, `-2024`, or `-2024-2025` links for new development.
+This guide gets the EmpathyBytes website running locally. Do these steps first, before making code changes.
 
-## 1. Understand the project
+## 1. Get access and install tools
 
-- **React** defines UI components and passes data through props.
-- **Gatsby** maps files in `src/pages/` to routes and creates additional pages using templates and `gatsby-node.js`.
-- **Drupal** is the content management system for articles, collections, team members and media.
-- **GraphQL** exposes Drupal-backed content to Gatsby pages and templates.
-- **Plesk** is described in the historical hosting guides; do not assume the original deployment process is unchanged.
+- Ask your Web team lead for access to the [GitHub repository](https://github.com/EmpathyBytes/empathy-bytes-2025-2026) and your first task.
+- Install Git, Node.js/npm, and VS Code (or another editor).
+- Ask which Node.js version the team currently uses. If you already have Node installed, check it with `node --version` and `npm --version`.
+- You do **not** need Drupal administrator access just to run the frontend.
 
-[Read the architecture walkthrough](../documentation/architecture.md).
+## 2. Clone the repository
 
-## 2. Prerequisites
-
-1. Ask a Web lead for the necessary GitHub organization/repository permissions.
-2. Install **Git**, **Node.js** and **VS Code** (or your preferred editor).
-3. The observed repository uses Gatsby 5.16.1 and React 18.2.0 in `package.json`, with a committed lockfile. Check the active Node requirements before installing; the current Node version has not been confirmed. If development fails because of a version mismatch, ask before changing the dependency tree.
-4. Obtain separate Drupal access **only if your ticket requires it**.
-
-## 3. Clone and run locally
+Open a terminal and run:
 
 ```bash
 git clone https://github.com/EmpathyBytes/empathy-bytes-2025-2026.git
 cd empathy-bytes-2025-2026
+```
+
+If you already cloned the repository, open that folder instead of cloning it again.
+
+## 3. Install and start the site
+
+```bash
 npm ci
 npm run develop
 ```
 
-Open `http://localhost:8000/`. If the project is configured to expose Gatsby's GraphiQL UI, open `http://localhost:8000/___graphql`.
+Then open `http://localhost:8000/` in your browser. The first build may take a little while.
 
-**Why `npm ci`?** It installs the dependencies described by the committed lockfile without silently rewriting it. If the lockfile is missing or out of sync, stop and discuss the repository's intended install procedure.
+`npm ci` installs packages using the lockfile. If it fails, keep the error message and check with your lead before deleting the lockfile or changing package versions. Depending on the branch and Node version, your team may recommend a different install command.
 
-## 4. Find your way around
+Stop the server with `Ctrl+C` when finished.
 
-| Location | Typical purpose |
-|---|---|
-| `src/pages/` | File-based routes, such as the homepage |
-| `src/components/` | Reusable React UI components |
-| `src/styles/` | Stylesheets, often paired with reusable components |
-| `src/templates/` | Data-backed templates, including article or collection pages |
-| `src/images/` | Bundled local assets; prefer approved Drupal media for CMS-owned content |
-| `gatsby-config.js` | Gatsby configuration including `gatsby-source-drupal` |
-| `gatsby-node.js` | Programmatic page generation |
-| `package.json` / `package-lock.json` | Scripts and dependency versions |
+## 4. Find the main folders
 
-Some folders may differ by branch; inspect the actual code rather than relying on historical diagrams.
+| Path | What you'll usually find |
+| --- | --- |
+| `src/pages/` | Website pages and routes |
+| `src/components/` | Reusable React components |
+| `src/styles/` | CSS files |
+| `src/templates/` | Templates for Drupal-backed pages |
+| `src/images/` | Local image assets |
+| `gatsby-config.js` | Gatsby plugins and Drupal connection settings |
+| `gatsby-node.js` | Code that creates pages during Gatsby builds |
+| `package.json` | Available npm commands and dependencies |
 
-## 5. Verified repository details
+Try opening a page in `src/pages/`, finding a component that page imports, and locating its CSS.
 
-- Public repository: [`EmpathyBytes/empathy-bytes-2025-2026`](https://github.com/EmpathyBytes/empathy-bytes-2025-2026), base branch `master` when checked.
-- `package.json` scripts include `develop`, `build`, `serve`, `clean`, and `deploy`. **Existence of `deploy` does not authorize a new team member to deploy.**
-- `gatsby-config.js` configures `gatsby-source-drupal` against the EmpathyBytes Drupal origin with published-content filters.
-- The current root README recommends `npm install`, while this guide proposes `npm ci` for reproducible lockfile installs. Both require validation on a clean machine.
-- The root README references a 2023 deployment address despite the 2025–2026 repo; do **not** copy it into new current instructions.
+## 5. Check your setup
 
-**Checked sources:** [GitHub repository](https://github.com/EmpathyBytes/empathy-bytes-2025-2026), [package.json](https://github.com/EmpathyBytes/empathy-bytes-2025-2026/blob/master/package.json), [gatsby-config.js](https://github.com/EmpathyBytes/empathy-bytes-2025-2026/blob/master/gatsby-config.js).
+- [ ] The development server starts without a blocking error.
+- [ ] The homepage loads at `localhost:8000`.
+- [ ] You can open another page.
+- [ ] You can identify one React component and its styling.
+- [ ] You can stop and restart the server.
 
-## 6. First-day smoke test
+If Drupal-backed content isn't loading, check the [troubleshooting guide](../documentation/troubleshooting.md) and ask whether the CMS data source is available.
 
-- Homepage loads without a build-blocking error.
-- A page other than `/` loads.
-- You can locate one reusable component and the page that imports it.
-- You can identify an example of Drupal-backed GraphQL data (if the configured source is available).
-- You can stop the dev server with Ctrl+C without changing dependencies.
+## Next step
 
-## 7. Troubleshooting and next steps
-
-Start with [Troubleshooting](../documentation/troubleshooting.md). Read [GitHub workflow](github-workflow.md) and choose [Frontend](frontend.md) or [Backend](backend.md).
-
-**Source basis:** Drive's *Onboarding - Web General Onboarding*, *Onboarding - Frontend*, *Onboarding - Backend* and *GitHub Guide*. Replaced obsolete repository and PR-flow instructions with current development guidance, subject to codebase verification.
+Go to [Frontend onboarding](frontend.md), then read the [GitHub workflow](github-workflow.md). If you're working on CMS content, read [Backend onboarding](backend.md) as well.

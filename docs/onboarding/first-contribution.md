@@ -1,48 +1,47 @@
-# First contribution: from setup to a reviewed PR
+# Your first contribution
 
-> Status: Migration draft; confirm target branch, review policy and any required team training with the current lead.
+Use this checklist for your first assigned Web team ticket. Pick something small enough to test and review easily.
 
-This checklist provides a practical route through the Web documentation without requiring production Drupal or deployment permissions.
+## Before you code
 
-## Prepare
+- [ ] [Run the website locally](general.md).
+- [ ] Ask your lead which issue to work on and what the finished result should look like.
+- [ ] Read the [GitHub workflow](github-workflow.md).
+- [ ] Check your working tree with `git status` and make sure unrelated changes are saved separately.
 
-- [ ] Request access to the correct Web GitHub repository and team communication channels.
-- [ ] Complete [local setup](general.md) and confirm at least one page renders.
-- [ ] Read the [GitHub workflow](github-workflow.md) so you understand **local commits**, **remote pushes**, and **PR merges**.
-- [ ] Choose one small assigned issue; note its acceptance criteria and any design references.
+## Create a branch
 
-## Implement
-
-1. Start a branch from the current integration branch and give it a task-specific name.
-2. Keep the diff limited to the issue; do not include unrelated fixes or generated build artifacts.
-3. Run the relevant local tests and view the site at desktop and mobile widths for visual work.
-4. For Drupal data work, test safely with approved access and inspect the local GraphQL schema before assuming a field exists.
-5. Review your staged diff and make a descriptive commit.
-
-## Submit and review
-
-1. Push your feature branch and open a PR **against the team's agreed base branch**.
-2. Describe the change, issue, testing performed, and any screenshots useful to reviewers.
-3. Address reviewer feedback on the **same branch**, then push new commits. The PR updates automatically.
-4. Do not self-authorize deployment, schema edits, privileged permissions or merging when policy requires lead approval.
-5. When approved/merged, update the local integration branch before your next ticket.
-
-## Example PR description
-
-```markdown
-## Summary
-- What changed and why
-
-## Related issue
-- Issue: <link>
-
-## Testing
-- [ ] Local Gatsby development server
-- [ ] Desktop/mobile inspection (if UI changed)
-- [ ] Docs links or GraphQL checks (if relevant)
-
-## Notes for reviewers
-- Remaining assumptions or approvals required
+```bash
+git switch master
+git pull --ff-only origin master
+git switch -c feature/your-task-name
 ```
 
-**Next:** [Frontend orientation](frontend.md) · [Backend orientation](backend.md) · [Troubleshooting](../documentation/troubleshooting.md)
+Replace `your-task-name` with a short description of your ticket. Confirm that `master` is still the team's intended base branch before running these commands.
+
+## Make and test the change
+
+1. Change only the files needed for your ticket.
+2. Run the website and check the changed page or behavior.
+3. For visual work, test mobile and desktop. For data work, check the GraphQL query and missing-value cases.
+4. Review `git diff` to make sure you didn't change unrelated files.
+5. Tell your lead if a task depends on access or decisions you don't have.
+
+## Submit your work
+
+```bash
+git add path/to/changed-file
+git commit -m "Describe your change"
+git push -u origin feature/your-task-name
+```
+
+Open a pull request on GitHub. Include the ticket, a short summary, what you tested, and screenshots if the UI changed. Request review and address comments on the same branch.
+
+## Before calling it done
+
+- [ ] The PR is focused on the ticket.
+- [ ] Your changes run locally.
+- [ ] You answered reviewer questions or made requested changes.
+- [ ] The lead or authorized maintainer handled merging and deployment as required.
+
+**Next:** [GitHub workflow details](github-workflow.md) · [Troubleshooting](../documentation/troubleshooting.md)

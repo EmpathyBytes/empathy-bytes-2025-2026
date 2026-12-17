@@ -1,27 +1,24 @@
-# Web team onboarding
+# Start here: Web team onboarding
 
-Choose a learning path after completing the shared setup. This folder is the **current** starting point, replacing several older semester-specific Google Drive indexes.
+If you're new to the Web team, follow these steps in order. You don't need to learn every tool before you start contributing.
 
-| Order | Guide | Result |
-|---|---|---|
-| 1 | [General setup](general.md) | Run the Gatsby site locally |
-| 2 | [GitHub workflow](github-workflow.md) | Make a branch and understand PR review |
-| 3a | [Frontend path](frontend.md) | Understand pages, components, styling and responsive layout |
-| 3b | [Backend path](backend.md) | Understand content types, queries and data flow |
-| 4 | [Training exercises](training.md) | Practice safely before working on tickets |
+| Step | What to do | When you're done |
+| --- | --- | --- |
+| 1 | [Set up and run the website](general.md) | The Gatsby site loads on your computer |
+| 2 | [Explore the frontend](frontend.md) | You can find a page, a component, and its styles |
+| 3 | [Explore Drupal and GraphQL](backend.md) if your task needs data | You can tell where page content comes from |
+| 4 | [Learn the GitHub workflow](github-workflow.md) | You know how to create a branch and open a PR |
+| 5 | [Make your first contribution](first-contribution.md) | Your small change is submitted for review |
+| 6 | [Complete training](training.md) if assigned | You've shown your lead what you learned |
 
-## First contribution checklist
+## Before you begin
 
-- [ ] Web lead grants repository access and explains the active default branch.
-- [ ] Clone the correct repository; run `npm ci` and `npm run develop` successfully.
-- [ ] Open `http://localhost:8000/` and inspect the Gatsby GraphiQL explorer.
-- [ ] Identify `src/pages`, `src/components`, `src/styles`, and `src/templates`.
-- [ ] Create a small feature branch; practice staging only intended files.
-- [ ] Read the PR template and ask who should review your work.
-- [ ] Complete the appropriate frontend or backend exercise with a Web lead.
+Ask your Web lead for your first ticket, repository access, the team's communication channel, and any relevant design files. Drupal access is only needed for tasks that involve the CMS.
 
-**Access:** Do not post credentials or organization invitation URLs in tickets, screenshots, or Git history. Ask your lead for access privately.
+## Stuck during setup?
 
-## First PR practice
+Use the [troubleshooting guide](../documentation/troubleshooting.md). Send your lead the command you ran, the exact error, and your operating system. Don't share passwords or access tokens.
 
-The [first-contribution checklist](first-contribution.md) walks from local setup to a reviewed, scoped pull request. Use it alongside the deeper [GitHub workflow](github-workflow.md).
+## After onboarding
+
+Use [Technical documentation](../documentation/README.md) as a reference while working on your assigned issues.

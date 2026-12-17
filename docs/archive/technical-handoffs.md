@@ -1,6 +1,6 @@
 # Historical Web technical handoffs (review before reuse)
 
-> This page is historical context only. An item appearing here does **not** mean the bug, design or research idea remains open or has been implemented. Historical sources remain in Google Drive. Public GitHub Markdown deliberately omits direct Drive document links until the team confirms they are intended to be public.
+> This page is historical context only. An item appearing here does **not** mean the bug, design or research idea remains open or has been implemented. Historical sources remain in Google Drive. Ask your lead for access to the original Drive notes when needed.
 
 | Topic | Historical source | What the old notes say | Before promoting to current guidance |
 |---|---|---|---|

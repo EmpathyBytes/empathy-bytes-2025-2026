@@ -1,48 +1,34 @@
-# EmpathyBytes — Web Documentation
+# EmpathyBytes Web Team Wiki
 
-**Web team knowledge base · GitHub-first documentation**
+Welcome to the Web team! Use this Wiki to set up the website, learn how the code works, and make your first contribution.
 
-This hub organizes the Web team's maintained instructions separately from the project's historical notes. It covers only **Web-related** materials selected from the EmpathyBytes Google Drive; it is not a mirror of the full Drive.
+## New to the team? Start here
 
-> **Migration review draft:** Drive materials were reviewed, and the public repository `master` branch, `package.json` and Gatsby source configuration were checked on December 1, 2026. Fresh-device setup, Drupal permissions, production deployment and current design rules still need team validation.
+Follow these steps in order:
 
-## Browse the documentation
+1. **[Get the website running](onboarding/general.md).** Install the tools, clone the repository, and open the site locally.
+2. **[Learn where the code lives](onboarding/frontend.md).** Find Gatsby pages, React components, and styles. If your task involves content or data, read the [Drupal and GraphQL guide](onboarding/backend.md) too.
+3. **[Learn the GitHub workflow](onboarding/github-workflow.md).** Make a branch, commit a change, and open a pull request.
+4. **[Make your first contribution](onboarding/first-contribution.md).** Follow the checklist for your first assigned issue.
+5. **[Try a training exercise](onboarding/training.md)** if your lead has asked you to complete one.
 
-| Section | Description |
+If you get stuck, check [Troubleshooting](documentation/troubleshooting.md) or ask your Web team lead for help. Include the error message and what you already tried.
+
+## Find what you need
+
+| Section | What's inside |
 | --- | --- |
-| **[Onboarding](onboarding/README.md)** | Development setup, GitHub workflow, and training |
-| **[Documentation](documentation/README.md)** | Frontend, Drupal, GraphQL, deployment, and troubleshooting |
-| **[Archive](archive/README.md)** | Historical guides and technical resources |
-| **[Notebooks](notebooks/README.md)** | Web team notebook conventions and approved examples |
+| [Onboarding](onboarding/README.md) | Setup instructions, GitHub basics, frontend and backend learning paths, first PR checklist |
+| [Documentation](documentation/README.md) | Architecture, frontend code, Drupal, GraphQL, styles, troubleshooting, deployment |
+| [Archive](archive/README.md) | Older Web team notes and past decisions, for reference |
+| [Notebooks](notebooks/README.md) | Web-related notebook guidance and examples |
 
-## Your first contribution
+## Working on a specific task?
 
-1. Follow the [local setup checklist](onboarding/general.md) and run the site.
-2. Read the [branch, commit, pull request and review guide](onboarding/github-workflow.md).
-3. Follow the [frontend](onboarding/frontend.md) or [backend](onboarding/backend.md) learning path.
-4. Complete a small [training task](onboarding/training.md), if requested by your lead.
-5. Use the [contribution checklist](documentation/contributing.md) when writing code or documentation.
+- **UI or styling:** [Frontend development](documentation/frontend.md) and [Style guide](documentation/style-guide.md).
+- **Drupal content:** [Drupal](documentation/drupal.md) and [GraphQL](documentation/graphql.md).
+- **Something is broken:** [Troubleshooting](documentation/troubleshooting.md).
+- **Getting ready to submit code:** [GitHub workflow](onboarding/github-workflow.md) and [Contributing](documentation/contributing.md).
+- **Publishing or deploying:** [Deployment](documentation/deployment.md). Ask a maintainer before running deployment commands.
 
-## Find a technical reference
-
-| Topic | Read |
-| --- | --- |
-| How Gatsby, React, Drupal and GraphQL connect | [Architecture](documentation/architecture.md) |
-| Reusable components, responsive behavior | [Frontend development](documentation/frontend.md) |
-| Adding/editing CMS content | [Drupal editorial guide](documentation/drupal.md) |
-| Query data and handle media | [GraphQL walkthrough](documentation/graphql.md) |
-| Style, UI accessibility and design source | [Styling and accessibility](documentation/style-guide.md) |
-| Local errors and investigation | [Troubleshooting](documentation/troubleshooting.md) |
-| Production releases | [Deployment — requires maintainer approval](documentation/deployment.md) |
-| Updating these docs | [Documentation maintenance](documentation/maintaining-docs.md) |
-
-## What counts as current?
-
-- **Onboarding** is a sequence to help a new Web contributor get started.
-- **Documentation** is the maintained technical source of truth; each topic should live on one canonical page.
-- **Archive** records earlier documents and discoveries. It is **not** an instruction manual for the current site.
-- **Notebooks** is reserved for approved Web-relevant examples; generic weekly VIP notebooks are not automatically Web docs.
-
-**Safety and review:** Never publish passwords, tokens, private invitation links, personal records, internal webhook URLs, or privileged admin runbooks to a repository without explicit authorization and a visibility review. When a source conflicts with the current repository, prefer the checked-out code and a maintainer's review over a dated Drive document.
-
-**Destination repository:** [`EmpathyBytes/empathy-bytes-2025-2026`](https://github.com/EmpathyBytes/empathy-bytes-2025-2026) is **public**, with `master` as its listed default branch when checked. The GitHub Pages deployment references are inconsistent with older Drive/Plesk instructions; production release remains unverified.
+The code lives in the [EmpathyBytes repository](https://github.com/EmpathyBytes/empathy-bytes-2025-2026). The Wiki is meant to help you work in that codebase, not replace it.

@@ -1,6 +1,6 @@
 # Historical Web materials — reference index
 
-This is a **curated index**, not an assertion that every historical document has been fully migrated. All source files remain in Google Drive. Avoid publishing the original links in a public repository until their access policy is confirmed.
+Use this index when you need older Web team notes or project history. All source files remain in Google Drive. Avoid publishing the original links in a public repository until their access policy is confirmed.
 
 | Semester | Observed content | Suggested treatment |
 |---|---|---|
@@ -28,4 +28,4 @@ This is a **curated index**, not an assertion that every historical document has
 
 ## Where the originals live
 
-The source indexes are retained in the team Google Drive. Their individual links and identifiers are maintained only in the internal migration review package, not in public repository documentation.
+The source indexes are retained in the team Google Drive. Ask the team lead for access to historical originals when needed.

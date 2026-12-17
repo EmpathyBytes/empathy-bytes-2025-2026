@@ -1,41 +1,32 @@
-# Web training exercises
+# Web team practice tasks
 
-The historical Drive contains **JavaScript/GitHub training**, **Drupal/GraphQL training**, **Figma training**, and standalone frontend/backend onboarding instructions. The exercises below preserve their learning goals while avoiding unverified old branch names and privileged production operations.
+Your lead may assign one of these exercises after you finish local setup. Do practice work on a separate branch or in an approved training environment.
 
-## Exercise A — Git and React fundamentals
+## React and Git practice
 
-**Original:** *Javascript/Github Training*, which referenced the `react-practice` branch and `starterCode.js` in an older repository. **Those exact files/branch have not been verified in the 2025–2026 repository.**
+1. Find an existing component and the page that uses it.
+2. Make a small change, such as fixing spacing or improving a button label.
+3. Test locally at desktop and mobile widths.
+4. Open a draft PR or show your branch to your lead.
 
-1. Complete [General setup](general.md) and [GitHub workflow](github-workflow.md).
-2. Locate one existing reusable React component, explain the props it takes, and find its imports.
-3. Create a tiny component or improve a small existing one on a separate training branch.
-4. Test the page locally and create a PR (or draft PR) according to the lead's instructions.
+**You're done when:** You can explain the change, show it running, and describe how a PR gets reviewed.
 
-**Success:** contributor can navigate the codebase, test changes, stage files intentionally and explain a PR.
+## Drupal and GraphQL practice
 
-## Exercise B — Drupal taxonomy and content types
+Only use a training environment your lead has approved.
 
-**Original:** *Drupal/GraphQL Training* (updated April 30, 2025). Its major learning sequence is **inspect taxonomy → create a vocabulary and terms → create a content type with fields → add content → query it**.
+1. Look at an existing Drupal content type and its fields.
+2. Explore how taxonomy terms and media relationships are used.
+3. If given permission, create a sample content item.
+4. Check which fields Gatsby exposes in its GraphQL explorer.
+5. Describe where the frontend would render that data.
 
-1. Get permission to use a **designated training Drupal environment**; do not use production.
-2. Inspect an existing vocabulary and understand how terms categorize content.
-3. Create a sample vocabulary and at least two terms.
-4. Add a sample content type with at least two fields, including an appropriate taxonomy relationship.
-5. Add a sample content item, verify it is associated with the term, and inspect its available fields through the local GraphQL explorer if that training environment supports it.
-6. Explain where a frontend page would consume the data.
+**You're done when:** You can follow a piece of content from Drupal to a page without changing production data.
 
-**Success:** contributor can trace a safe practice content item through Drupal to GraphQL and can explain media relationships.
+## Responsive design practice
 
-## Exercise C — responsive frontend review
+Open a page at phone and desktop sizes. Find one layout issue and suggest a small, targeted fix. Compare it with the current team design before editing shared styles.
 
-1. Open an existing page in desktop and mobile browser views.
-2. Identify where its layout changes and where text/images may overflow.
-3. Suggest a small improvement consistent with current design conventions; obtain lead approval before updating shared styles.
+## Where to go next
 
-## Exercise D — Figma/UX collaboration (optional)
-
-The Drive has separate *Onboarding - Design* and *Onboarding - UX Basics* documents. Web contributors working from design specifications should learn how to inspect spacing, assets, components and accessibility requirements in the team's approved Figma source. Confirm the current design file with the design lead rather than reusing historical invitation links.
-
-## Review and safety
-
-Old exercises are a **source of ideas**, not a requirement to modify production Drupal. Record the reviewer, repository commit/branch and whether each exercise remains supported.
+Finish the [first contribution checklist](first-contribution.md) and ask your lead which real ticket to take next.

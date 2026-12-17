@@ -1,6 +1,6 @@
 # Web legacy source catalog
 
-> **Historical index only.** The Google Drive originals remain unchanged. The migration review package has a separate **internal-only source mapping**; URLs to access-controlled Drive documents are intentionally omitted from publishable Markdown because the GitHub repository is public.
+> Older reference materials remain in the team Google Drive. Ask your lead for access to source materials if you need them; not all Drive documents are public.
 
 | Historical source | Findings | Current location |
 | --- | --- | --- |

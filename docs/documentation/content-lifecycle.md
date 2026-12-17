@@ -1,6 +1,5 @@
 # Drupal content-to-website lifecycle
 
-> Status: Review draft based on the Spring 2026 Drupal guide and backend onboarding. The production build trigger must be confirmed with a Web lead.
 
 ## The content path
 
@@ -30,5 +29,3 @@ Follow this order and document the evidence in your issue:
 Do **not** change CMS schemas, role permissions or deploy production to troubleshoot without authorization.
 
 Related: [Drupal editor guide](drupal.md) · [GraphQL examples](graphql.md) · [Troubleshooting](troubleshooting.md) · [Deployment](deployment.md).
-
-**Source basis:** *Onboarding - Backend*, *Drupal Guide (Spring 2026)*, and *Code Walkthrough: GraphQL Query to React Component* in the provided Drive.

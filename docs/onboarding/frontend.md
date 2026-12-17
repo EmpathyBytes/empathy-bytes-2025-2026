@@ -1,68 +1,34 @@
-# Frontend onboarding: React, Gatsby and responsive UI
+# Frontend onboarding
 
-**Starting point:** [General setup](general.md) → [GitHub workflow](github-workflow.md).
+Most frontend work here involves React components, Gatsby pages, and CSS. Start by looking at an existing page before creating anything new.
 
-The historical Frontend Onboarding guide (last updated January 2025) covers React, Gatsby, responsive CSS, MUI Grid and Drupal-backed components. These concepts remain useful; references to an old `react-practice` branch are **not confirmed for the current repository**.
+## 1. Open a page and follow its components
 
-## React components and Gatsby pages
+1. Open `src/pages/` and choose a page related to your task.
+2. Look at the React components it imports from `src/components/`.
+3. Find the styles in `src/styles/` or wherever that component imports its CSS.
+4. Run `npm run develop`, open the page in your browser, and compare what you see with the code.
 
-- Build a **reusable component** under `src/components/` when several pages share a UI pattern.
-- Put route-specific composition under `src/pages/` and data-driven templates under `src/templates/`.
-- Pass display values as props rather than hard-coding duplicated content in several components.
-- Look for existing team components before adding a new pattern; keep styles discoverable under `src/styles/`.
+A Gatsby file in `src/pages/` normally creates a route. Shared pieces like cards, navigation, and page sections belong in reusable components when several pages need them.
 
-Example of passing props:
+## 2. Make a small UI change
 
-```jsx
-function FeatureCard({ title, description }) {
-  return (
-    <article>
-      <h2>{title}</h2>
-      <p>{description}</p>
-    </article>
-  );
-}
+1. Confirm the expected result from your ticket or Figma design.
+2. Reuse an existing component where possible.
+3. Keep new styles specific to the component so they don't unexpectedly change other pages.
+4. If the page uses Drupal data, inspect the relevant query before changing field names.
+5. Test the change in your browser.
 
-// Used inside a page:
-<FeatureCard title="Our Projects" description="Explore team work." />
-```
+## 3. Test different screen sizes
 
-## Responsive UI
+Use browser developer tools to check a narrow phone view, a medium window, and desktop. Look for overflowing text, cropped images, and buttons that become hard to tap. Check keyboard navigation and image alt text as well.
 
-The source guide teaches these core ideas:
+## 4. Know where content comes from
 
-- Prefer flexible layouts and relative sizing (`rem`, `%`, and appropriate viewport units) over fixed pixel sizes for every dimension.
-- Use CSS media queries for changes in layout at smaller screen widths.
-- Use MUI's responsive components where already appropriate in the codebase; avoid adding a library for a layout CSS can handle.
-- Test actual page behavior using browser developer tools at mobile and desktop widths. Ensure image aspect ratios and readable content are maintained.
+Some text and images are stored in Drupal rather than in the React component. A Gatsby GraphQL query can fetch that content and pass it to the page. See [GraphQL](../documentation/graphql.md) if you need to trace a field or image URL.
 
-```css
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-@media (max-width: 700px) {
-  .feature-grid { grid-template-columns: 1fr; }
-}
-```
+## Try this
 
-## Working with Drupal content
+Choose an existing component. Find where it's used, describe its props, and identify one small improvement you could make. Ask your lead before changing global CSS.
 
-1. Confirm the fields and media relationships with a backend contributor or [GraphQL reference](../documentation/graphql.md).
-2. Use the page's GraphQL query to obtain content, then pass only the required fields to reusable components.
-3. Resolve media paths correctly (some Drupal files supply relative URLs); avoid storing CMS-owned content in the repository without approval.
-4. Handle missing images or optional fields gracefully.
-
-## UI consistency and accessibility
-
-- Use the team's [Design and content conventions](../documentation/style-guide.md) as a **historical baseline requiring current Figma verification**.
-- Give useful images descriptive alt text; mark purely decorative images appropriately.
-- Ensure links and buttons have meaningful labels, focus visibility and keyboard navigation.
-- Test mobile layouts, not only desktop screenshots.
-
-## Suggested first task
-
-Choose one small existing component, identify its props, find where it is used, and explain how its stylesheet supports mobile layout. Then implement a small reviewed change that does not modify global styles unnecessarily.
-
-**Source basis:** *Onboarding - Frontend*, *Style Sheet*, *Code Walkthrough: GraphQL Query to React Component*, and historical Web training materials.
+**Next:** [Your first contribution](first-contribution.md) · [Frontend reference](../documentation/frontend.md)

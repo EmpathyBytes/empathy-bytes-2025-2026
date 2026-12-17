@@ -11,8 +11,8 @@ import instagramIcon from "../images/socialmedia-icons/instagram_icon.png";
 import linkedinIcon from "../images/socialmedia-icons/linkedin_icon.png";
 import youtubeIcon from "../images/socialmedia-icons/youtube_icon.png";
 import PageHeader from "../components/pageHeader";
-
-import Grid from '@mui/material/Grid';
+// Restore the Grid import and contact-card markup when contact information is available.
+// import Grid from '@mui/material/Grid';
 
 function NewAboutPage({ data }) {
 
@@ -23,11 +23,12 @@ function NewAboutPage({ data }) {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   }
 
-  // Contact list placeholders
+  /*
   const contactsList = [
     { name: "First and Last Name", email: "test@emailaddresshere", image: null },
     { name: "First and Last Name", email: "test@emailaddresshere", image: null },
   ];
+  */
 
   // FAQ placeholders
   const faqList = [
@@ -66,18 +67,7 @@ function NewAboutPage({ data }) {
 
         {/* Main Group Image */}
         <div className="about-main-image-container">
-            {false && All ? (
-                <img src={All} className="about-main-image" alt="Empathy Bytes VIP full team group" />
-            ) : (
-                <div className="image-placeholder main-image-placeholder">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                        <circle cx="8.5" cy="8.5" r="1.5" />
-                        <polyline points="21 15 16 10 5 21" />
-                    </svg>
-                    <span>Main Group Image Placeholder</span>
-                </div>
-            )}
+          <img src={All} className="about-main-image" alt="Empathy Bytes VIP full team group" />
       </div>
 
         {/* Keep the background full width while the inner container limits the text width. */}
@@ -96,6 +86,7 @@ function NewAboutPage({ data }) {
           {/* Contact Cards Section */}
           <section className="contact-section">
             <h2>Contact</h2>
+            {/* Contact cards are temporarily hidden until current contact details are available.
             <Grid container spacing={4} className="contact-cards-grids">
                 {contactsList.map((contact, idx) => (
                     <Grid item xs={12} sm={6} md={4} key={idx}>
@@ -121,7 +112,7 @@ function NewAboutPage({ data }) {
                     </Grid>
                 ))}
             </Grid>
-
+            */}
             {/* Clickable Social Icons Links */}
             <div className="social-links-row">
                 {socialLinks.map((social, idx) => (
